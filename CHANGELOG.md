@@ -4,6 +4,14 @@ All notable changes to Graphify will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+# [1.3.2] - 2026-12-10
+
+## Changed
+
+- Raised the minimum `System.Collections.Immutable` version to `10.0.16`, keeping the exclusive `11.0.0` upper bound (#110).
+- Updated `MooVC.Syntax.CSharp` to `10.1.1` and `Valuify` to `1.11.1` (#103).
+- Updated `SonarAnalyzer.CSharp` to `10.38.0.16364` and `TUnit` to `1.91.0`.
+
 # [1.3.1] - 2026-11-24
 
 ## Fixed

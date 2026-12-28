@@ -8,7 +8,7 @@ namespace Graphify.Console.Simple.Visitors.IServiceCollectionExtensionsTests
         public void GivenNullServicesThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = IServiceCollectionExtensions.AddSimpleVisitors(null!);
+            Action act = () => _ = IServiceCollectionExtensions.AddSimpleVisitors(default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

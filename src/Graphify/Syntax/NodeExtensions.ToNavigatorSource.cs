@@ -32,7 +32,8 @@ namespace Graphify.Syntax
             string arguments = string.Empty;
             var root = subject.Type.ToSymbol();
 
-            Method method = $"Navigate{node.Method}".ToNavigationMethod(asynchronous)
+            Method method = $"Navigate{node.Method}"
+                .ToNavigationMethod(asynchronous)
                 .WithScope(Scopes.Private);
 
             if (node.Ancestors.Length > 0)
@@ -41,11 +42,18 @@ namespace Graphify.Syntax
 
                 arguments = $"{parameter}, ";
                 var parent = $"{graph}.{node.ParentPath}".ToSymbol();
-                method = method.Accepts(argument => argument.Named(parameter).OfType(parent));
+                method = method.Accepts(argument => argument
+                    .Named(parameter)
+                    .OfType(parent));
             }
 
-            method = method.Accepts(parameter => parameter.Named(RootPropertyName).OfType(root))
-                .Accepts(parameter => parameter.Named("Value").OfType(node.Property.Type.ToSymbol()));
+            method = method
+                .Accepts(parameter => parameter
+                    .Named(RootPropertyName)
+                    .OfType(root))
+                .Accepts(parameter => parameter
+                    .Named("Value")
+                    .OfType(node.Property.Type.ToSymbol()));
 
             if (asynchronous)
             {
@@ -68,7 +76,8 @@ namespace Graphify.Syntax
                 variable,
                 subject.Qualify($"{InterfaceNamePrefix}{subject.Name}{VisitorTypeSuffix}")));
 
-            var code = subject.ToNavigatorClass()
+            var code = subject
+                .ToNavigatorClass()
                 .WithMethods(method.WithBody(body))
                 .ToSnippet(Configuration.Options);
 
@@ -83,7 +92,10 @@ namespace Graphify.Syntax
 
             if (node.Element is object)
             {
-                return node.Element.Properties.ToNavigatorCalls(node.Method, arguments, propertyCall).Indent(skip: 0, trim: false);
+                return node.Element
+                    .Properties
+                    .ToNavigatorCalls(node.Method, arguments, propertyCall)
+                    .Indent(skip: 0, trim: false);
             }
 
             return node.Property.Properties.ToNavigatorCalls(node.Method, arguments, propertyCall, node.Property.Element, elementCall);

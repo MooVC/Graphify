@@ -5,7 +5,7 @@ namespace Graphify.Syntax.StringExtensionsTests
     public sealed class WhenToNavigationMethodIsCalled
     {
         [Test]
-        [Arguments((string?)null)]
+        [Arguments(default(string?))]
         [Arguments("")]
         [Arguments("   ")]
         public void GivenBlankNameThenArgumentExceptionIsThrown(string? value)

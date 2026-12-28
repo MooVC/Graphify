@@ -8,7 +8,7 @@ namespace Graphify.Console.Complex.Visitors.ChildrenChildNameTests
         public void GivenNullInstanceThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = new ChildrenChildName().Observe(null!, CancellationToken.None);
+            Action act = () => _ = new ChildrenChildName().Observe(default!, CancellationToken.None);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

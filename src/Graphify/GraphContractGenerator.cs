@@ -38,11 +38,13 @@ namespace Graphify
         private static string CreateContent()
         {
             Declaration name = ((Declaration)"IGraph").WithArguments(
-                Generic.Undefined.Named("T")
+                Generic.Undefined
+                    .Named("T")
                     .WithVariance(Generic.Variances.Out)
                     .WithConstraints(Constraint.Unspecified.WithNature(Natures.Class)));
 
-            return Definition.Undefined.From("Graphify")
+            return Definition.Undefined
+                .From("Graphify")
                 .For<Interface>(contract => contract
                     .Named(name)
                     .IsPartial(false)

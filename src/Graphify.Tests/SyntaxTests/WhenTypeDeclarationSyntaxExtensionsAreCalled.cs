@@ -157,7 +157,8 @@ public sealed class WhenTypeDeclarationSyntaxExtensionsAreCalled
 
     private static TypeDeclarationSyntax GetTypeDeclaration(RoslynTestContext context, string name)
     {
-        return context.Tree.GetRoot()
+        return context.Tree
+            .GetRoot()
             .DescendantNodes()
             .OfType<TypeDeclarationSyntax>()
             .First(node => node.Identifier.ValueText == name);

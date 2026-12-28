@@ -23,10 +23,14 @@ namespace Graphify.Syntax
             string name = GetNavigatorName(subject.Name);
             string visitor = subject.Qualify($"{InterfaceNamePrefix}{subject.Name}{VisitorTypeSuffix}");
             var root = subject.Type.ToSymbol();
-            var contract = subject.Qualify(GetNavigatorContractName(subject.Name)).ToSymbol();
+            var contract = subject
+                .Qualify(GetNavigatorContractName(subject.Name))
+                .ToSymbol();
 
             string calls = subject.Depth > 0
-                ? subject.Properties.ToNavigatorCalls(string.Empty, string.Empty, propertyCall).Trim()
+                ? subject.Properties
+                    .ToNavigatorCalls(string.Empty, string.Empty, propertyCall)
+                    .Trim()
                 : string.Empty;
 
             if (calls.Length > 0)
@@ -34,8 +38,11 @@ namespace Graphify.Syntax
                 calls = string.Concat("\n\n", calls);
             }
 
-            Method navigate = "Navigate".ToNavigationMethod(asynchronous)
-                .Accepts(parameter => parameter.Named(RootPropertyName).OfType(root))
+            Method navigate = "Navigate"
+                .ToNavigationMethod(asynchronous)
+                .Accepts(parameter => parameter
+                    .Named(RootPropertyName)
+                    .OfType(root))
                 .WithBody(Snippet.From(Configuration.Options, string.Format(navigateBody, calls, subject.GraphQualification, visitor)));
 
             Method invoke = CreateInvoke(subject, root, invokeBody, visitor, asynchronous);
@@ -46,11 +53,16 @@ namespace Graphify.Syntax
                 invoke = invoke.Accepts(NavigatorDeclarations.Cancellation);
             }
 
-            var code = subject.ToNavigatorClass()
+            var code = subject
+                .ToNavigatorClass()
                 .Implements(contract)
-                .WithFields(provider => provider.Named("_provider").OfType(typeof(IServiceProvider)))
+                .WithFields(provider => provider
+                    .Named("_provider")
+                    .OfType(typeof(IServiceProvider)))
                 .WithConstructors(constructor => constructor
-                    .WithParameters(parameter => parameter.Named("Provider").OfType("global::System.IServiceProvider".ToSymbol()))
+                    .WithParameters(parameter => parameter
+                        .Named("Provider")
+                        .OfType("global::System.IServiceProvider".ToSymbol()))
                     .WithBody(Snippet.From(Configuration.Options, GenerateConstructorBody)))
                 .WithMethods(navigate, invoke)
                 .ToSnippet(Configuration.Options);
@@ -68,13 +80,20 @@ namespace Graphify.Syntax
             Constraint constraint = root.ToGraphConstraint();
 
             Declaration declaration = ((Declaration)"Invoke").WithArguments(
-                Generic.Undefined.Named(InstanceName).WithConstraints(constraint),
+                Generic.Undefined
+                    .Named(InstanceName)
+                    .WithConstraints(constraint),
                 Generic.Undefined.Named(ResultName));
 
-            return Method.Undefined.Named(declaration)
+            return Method.Undefined
+                .Named(declaration)
                 .WithScope(Scopes.Private)
-                .Accepts(parameter => parameter.Named("Instance").OfType(instance))
-                .Accepts(parameter => parameter.Named("Visitors").OfType(observer.ToSequence()))
+                .Accepts(parameter => parameter
+                    .Named("Instance")
+                    .OfType(instance))
+                .Accepts(parameter => parameter
+                    .Named("Visitors")
+                    .OfType(observer.ToSequence()))
                 .Returns(Result.Void.OfType(result.ToSequence(asynchronous)))
                 .WithBody(Snippet.From(Configuration.Options, string.Format(body, visitor)));
         }

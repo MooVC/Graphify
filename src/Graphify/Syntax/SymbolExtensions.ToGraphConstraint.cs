@@ -15,7 +15,8 @@ namespace Graphify.Syntax
         {
             _ = subject.MustNotBeNull(message: ToGraphConstraintSubjectRequired);
 
-            return Constraint.Unspecified.WithNature(Natures.Class)
+            return Constraint.Unspecified
+                .WithNature(Natures.Class)
                 .WithInterfaces(Implementation.Unspecified
                     .Named((Name: "IGraph", Qualifier: "Graphify"))
                     .WithArguments((Token)subject));

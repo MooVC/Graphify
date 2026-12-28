@@ -133,14 +133,8 @@ public sealed class WhenNavigateIsCalled
         string propertyPrefix = DefaultPropertyPrefix,
         bool hasDescendants = true)
     {
-        string mode = asynchronous ? "Asynchronous" : "Synchronous";
-        string returnType = asynchronous ? "IAsyncEnumerable<int>" : "IEnumerable<int>";
-        string parameters = asynchronous ? ", CancellationToken cancellationToken" : string.Empty;
+        (string mode, string returnType, string parameters, string iteration, string navigate) = NavigationSyntax.For(asynchronous);
         string iteratorParameters = asynchronous ? ", [EnumeratorCancellation] CancellationToken cancellationToken" : string.Empty;
-        string navigate = asynchronous
-            ? "navigator.Navigate<int>(root, CancellationToken.None)"
-            : "navigator.Navigate<int>(root)";
-        string iteration = asynchronous ? "await foreach" : "foreach";
         string asyncModifier = asynchronous ? "async " : string.Empty;
         string asyncAwait = asynchronous ? "await Task.CompletedTask;" : string.Empty;
         string source = $$"""
@@ -304,7 +298,9 @@ public sealed class WhenNavigateIsCalled
 
         string[] symbols = hasDescendants ? ["NET5_0_OR_GREATER", "DESCENDANTS"] : ["NET5_0_OR_GREATER"];
         var options = new CSharpParseOptions(LanguageVersion.CSharp14, preprocessorSymbols: symbols);
-        string[] assemblyPaths = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator);
+        string[] assemblyPaths = ((string)AppContext
+            .GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
+            .Split(Path.PathSeparator);
         string generatorPath = typeof(TypeGenerator).Assembly.Location;
 
         IEnumerable<PortableExecutableReference> references = assemblyPaths
@@ -334,7 +330,9 @@ public sealed class WhenNavigateIsCalled
         EmitResult emitted = generated.Emit(stream);
         emitted.Success.ShouldBeTrue(string.Join(Environment.NewLine, emitted.Diagnostics));
         var assembly = Assembly.Load(stream.ToArray());
-        MethodInfo method = assembly.GetType("Graphify.Testing.Probe")!.GetMethod("Navigate")!;
+        MethodInfo method = assembly
+            .GetType("Graphify.Testing.Probe")!
+            .GetMethod("Navigate")!;
 
         return method.CreateDelegate<Navigation>();
     }

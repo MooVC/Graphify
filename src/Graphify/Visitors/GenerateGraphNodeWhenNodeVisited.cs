@@ -33,13 +33,15 @@ namespace Graphify.Visitors
             for (int index = node.Ancestors.Length - 1; index >= 0; index--)
             {
                 Predecessor predecessor = node.Ancestors[index];
-                graphNode = Class.Undefined.Named(predecessor.Name)
+                graphNode = Class.Undefined
+                    .Named(predecessor.Name)
                     .WithScope(GetScope(predecessor.Declaration))
                     .WithExtensibility(Modifiers.Implicit)
                     .Containing(graphNode);
             }
 
-            Snippet code = Class.Undefined.Named(subject.GraphName)
+            Snippet code = Class.Undefined
+                .Named(subject.GraphName)
                 .WithScope(subject.Accessibility.ToScope())
                 .WithExtensibility(Modifiers.Implicit)
                 .Containing(graphNode)
@@ -60,15 +62,7 @@ namespace Graphify.Visitors
             var value = node.Type.ToSymbol();
             Symbol contract = root.ToGraph();
             string prefix = subject.PropertyPrefix;
-            string rootProperty = prefix + RootPropertyName;
-            string parentName = node.Ancestors.Length > 0 ? node.Ancestors[node.Ancestors.Length - 1].Name : string.Empty;
-            int prefixLength = 0;
-
-            while (rootProperty == node.Name || rootProperty == parentName)
-            {
-                prefixLength++;
-                rootProperty = new string('_', prefixLength) + prefix + RootPropertyName;
-            }
+            string rootProperty = GetRootPropertyName(node, prefix);
 
             var assignments = new List<string>();
             var parameters = new List<Parameter>();
@@ -82,21 +76,29 @@ namespace Graphify.Visitors
                 var type = $"{subject.GraphQualification}.{node.ParentPath}".ToSymbol();
 
                 assignments.Add($"{parent.Name} = {parameter};");
-                parameters.Add(Parameter.Undefined.Named(parameter).OfType(type));
+                parameters.Add(Parameter.Undefined
+                    .Named(parameter)
+                    .OfType(type));
                 properties.Add(CreateProperty(parent.Name, type, GetScope(parent.Declaration)));
             }
 
             if (node.Element is object)
             {
                 assignments.Add($"{prefix}{IndexPropertyName} = index;");
-                parameters.Add(Parameter.Undefined.Named("Index").OfType(typeof(int)));
+                parameters.Add(Parameter.Undefined
+                    .Named("Index")
+                    .OfType(typeof(int)));
                 properties.Add(CreateProperty(prefix + IndexPropertyName, typeof(int), Scopes.Public));
             }
 
             assignments.Add($"{rootProperty} = root;");
             assignments.Add($"{prefix}{ValuePropertyName} = value;");
-            parameters.Add(Parameter.Undefined.Named("Root").OfType(root));
-            parameters.Add(Parameter.Undefined.Named("Value").OfType(value));
+            parameters.Add(Parameter.Undefined
+                .Named("Root")
+                .OfType(root));
+            parameters.Add(Parameter.Undefined
+                .Named("Value")
+                .OfType(value));
             properties.Add(CreateProperty(rootProperty, root, Scopes.Public));
             properties.Add(CreateProperty(prefix + ValuePropertyName, value, scope));
 
@@ -111,7 +113,8 @@ namespace Graphify.Visitors
                         .WithSet(setter => setter.WithMode(Property.Methods.Setter.Modes.ReadOnly))));
             }
 
-            return Class.Undefined.Named(node.Name)
+            return Class.Undefined
+                .Named(node.Name)
                 .WithScope(scope)
                 .WithExtensibility(Modifiers.Sealed)
                 .Implements(contract)
@@ -124,11 +127,29 @@ namespace Graphify.Visitors
 
         private static Property CreateProperty(string name, Symbol type, Scopes scope)
         {
-            return Property.Undefined.Named(name)
+            return Property.Undefined
+                .Named(name)
                 .OfType(type)
                 .WithScope(scope)
                 .WithBehaviours(accessors => accessors
-                    .WithSet(setter => setter.WithMode(Property.Methods.Setter.Modes.Set).WithScope(Scopes.Private)));
+                    .WithSet(setter => setter
+                        .WithMode(Property.Methods.Setter.Modes.Set)
+                        .WithScope(Scopes.Private)));
+        }
+
+        private static string GetRootPropertyName(Node node, string prefix)
+        {
+            string rootProperty = prefix + RootPropertyName;
+            string parentName = node.Ancestors.Length > 0 ? node.Ancestors[node.Ancestors.Length - 1].Name : string.Empty;
+            int prefixLength = 0;
+
+            while (rootProperty == node.Name || rootProperty == parentName)
+            {
+                prefixLength++;
+                rootProperty = new string('_', prefixLength) + prefix + RootPropertyName;
+            }
+
+            return rootProperty;
         }
 
         private static Scopes GetScope(string declaration)

@@ -37,7 +37,7 @@
                 }
 
                 bool hasMatch = type
-                                        .GetMembers()
+                    .GetMembers()
                     .OfType<IMethodSymbol>()
                     .Any(method =>
                         method.Parameters.Length == ExpectedParametersForRegistration &&

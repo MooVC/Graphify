@@ -8,7 +8,7 @@ namespace Graphify.GenerationServicesTests
         public void GivenNullServiceTypeThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = new GenerationServices().GetService(null!);
+            Action act = () => _ = new GenerationServices().GetService(default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

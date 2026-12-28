@@ -5,7 +5,7 @@ namespace Graphify.Model.SubjectTests
     public sealed class WhenQualifyIsCalled
     {
         [Test]
-        [Arguments((string?)null)]
+        [Arguments(default(string?))]
         [Arguments("")]
         [Arguments("   ")]
         public void GivenBlankNameThenArgumentExceptionIsThrown(string? value)

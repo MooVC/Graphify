@@ -8,7 +8,7 @@ namespace Graphify.Model.PredecessorTests
         public void GivenNullElementThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = Predecessor.From(null!, "public");
+            Action act = () => _ = Predecessor.From(default!, "public");
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
@@ -17,7 +17,7 @@ namespace Graphify.Model.PredecessorTests
         }
 
         [Test]
-        [Arguments((string?)null)]
+        [Arguments(default(string?))]
         [Arguments("")]
         [Arguments("   ")]
         public void GivenBlankDeclarationThenArgumentExceptionIsThrown(string? value)
@@ -35,7 +35,7 @@ namespace Graphify.Model.PredecessorTests
         public void GivenNullPropertyThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = Predecessor.From(null!);
+            Action act = () => _ = Predecessor.From(default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

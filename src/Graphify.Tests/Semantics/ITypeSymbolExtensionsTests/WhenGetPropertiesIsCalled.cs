@@ -9,7 +9,7 @@ namespace Graphify.Semantics.ITypeSymbolExtensionsTests
         public void GivenNullTypeThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = ITypeSymbolExtensions.GetProperties(null!, 1, 0);
+            Action act = () => _ = ITypeSymbolExtensions.GetProperties(default!, 1, 0);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
@@ -21,7 +21,7 @@ namespace Graphify.Semantics.ITypeSymbolExtensionsTests
         public void GivenNullTypeWhenLevelIsOmittedThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = ITypeSymbolExtensions.GetProperties(null!, 1);
+            Action act = () => _ = ITypeSymbolExtensions.GetProperties(default!, 1);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

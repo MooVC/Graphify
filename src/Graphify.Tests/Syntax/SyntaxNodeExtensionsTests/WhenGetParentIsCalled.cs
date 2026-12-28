@@ -10,7 +10,7 @@ namespace Graphify.Syntax.SyntaxNodeExtensionsTests
         public void GivenNullSyntaxThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = SyntaxNodeExtensions.GetParent<TypeDeclarationSyntax>(null!, default, out _);
+            Action act = () => _ = SyntaxNodeExtensions.GetParent<TypeDeclarationSyntax>(default!, default, out _);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
@@ -22,7 +22,7 @@ namespace Graphify.Syntax.SyntaxNodeExtensionsTests
         public void GivenNullSyntaxWhenParentIsOmittedThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = SyntaxNodeExtensions.GetParent<TypeDeclarationSyntax>(null!, default);
+            Action act = () => _ = SyntaxNodeExtensions.GetParent<TypeDeclarationSyntax>(default!, default);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

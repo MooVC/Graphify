@@ -38,13 +38,22 @@ namespace Graphify.Visitors
             Symbol result = (Qualification)"TResult";
             Constraint constraint = root.ToGraphConstraint();
             Declaration declaration = ((Declaration)name).WithArguments(
-                Generic.Undefined.Named("T").WithVariance(Generic.Variances.In).WithConstraints(constraint),
-                Generic.Undefined.Named("TResult").WithVariance(Generic.Variances.Out));
+                Generic.Undefined
+                    .Named("T")
+                    .WithVariance(Generic.Variances.In)
+                    .WithConstraints(constraint),
+                Generic.Undefined
+                    .Named("TResult")
+                    .WithVariance(Generic.Variances.Out));
 
-            Method observe = Method.Undefined.Named("Observe")
-                .Accepts(parameter => parameter.Named("Instance").OfType(instanceType))
+            Method observe = Method.Undefined
+                .Named("Observe")
+                .Accepts(parameter => parameter
+                    .Named("Instance")
+                    .OfType(instanceType))
                 .Returns(Result.Void.OfType(result.ToSequence(asynchronous: false)));
-            var code = Interface.Undefined.Named(declaration)
+            var code = Interface.Undefined
+                .Named(declaration)
                 .WithScope(subject.Accessibility.ToScope())
                 .IsPartial(false)
                 .WithMethods(observe)

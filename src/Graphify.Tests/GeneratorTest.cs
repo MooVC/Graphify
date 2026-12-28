@@ -47,8 +47,11 @@ public sealed class GeneratorTest<TGenerator>
         const string FileName = "Microsoft.Extensions.DependencyInjection.Abstractions.dll";
         Project project = solution.GetProject(projectId)!;
 
-        if (project.MetadataReferences.OfType<PortableExecutableReference>().Any(reference =>
-            string.Equals(Path.GetFileName(reference.FilePath), FileName, StringComparison.OrdinalIgnoreCase)))
+        bool hasDependencyInjectionReference = project.MetadataReferences
+            .OfType<PortableExecutableReference>()
+            .Any(reference => string.Equals(Path.GetFileName(reference.FilePath), FileName, StringComparison.OrdinalIgnoreCase));
+
+        if (hasDependencyInjectionReference)
         {
             return solution;
         }

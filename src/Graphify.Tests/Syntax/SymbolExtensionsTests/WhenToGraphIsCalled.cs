@@ -8,7 +8,7 @@ namespace Graphify.Syntax.SymbolExtensionsTests
         public void GivenNullSubjectThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = SymbolExtensions.ToGraph(null!);
+            Action act = () => _ = SymbolExtensions.ToGraph(default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

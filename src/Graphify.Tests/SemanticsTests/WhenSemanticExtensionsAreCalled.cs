@@ -152,10 +152,20 @@ public sealed class WhenSemanticExtensionsAreCalled
         subject.HasRegistration.ShouldBeTrue();
         subject.HasContract.ShouldBeFalse();
         properties.Length.ShouldBe(5);
-        properties.Any(property => property.Name == "Ignored").ShouldBeFalse();
-        properties.Any(property => property.Name == "PrivateChild").ShouldBeFalse();
-        properties.First(property => property.Name == "InternalChild").Declaration.ShouldBe("internal");
-        properties.First(property => property.Name == "PropertyOnly").Properties.ShouldBe([]);
+        properties
+            .Any(property => property.Name == "Ignored")
+            .ShouldBeFalse();
+        properties
+            .Any(property => property.Name == "PrivateChild")
+            .ShouldBeFalse();
+        properties
+            .First(property => property.Name == "InternalChild")
+            .Declaration
+            .ShouldBe("internal");
+        properties
+            .First(property => property.Name == "PropertyOnly")
+            .Properties
+            .ShouldBe([]);
     }
 
     [Test]
@@ -169,9 +179,18 @@ public sealed class WhenSemanticExtensionsAreCalled
         ImmutableArray<Property> properties = outer.GetProperties(depth: 4);
 
         // Assert
-        properties.First(property => property.Name == "Child").Declaration.ShouldBe("internal");
-        properties.First(property => property.Name == "Children").Declaration.ShouldBe("internal");
-        properties.First(property => property.Name == "Name").Declaration.ShouldBe("internal");
+        properties
+            .First(property => property.Name == "Child")
+            .Declaration
+            .ShouldBe("internal");
+        properties
+            .First(property => property.Name == "Children")
+            .Declaration
+            .ShouldBe("internal");
+        properties
+            .First(property => property.Name == "Name")
+            .Declaration
+            .ShouldBe("internal");
     }
 
     [Test]
@@ -195,7 +214,10 @@ public sealed class WhenSemanticExtensionsAreCalled
         // Arrange
         var context = RoslynTestContext.Create(Source);
         INamedTypeSymbol root = context.GetTypeByMetadataName("Sample.Root");
-        IPropertySymbol property = root.GetMembers().OfType<IPropertySymbol>().First(candidate => candidate.Name == "PropertyOnly");
+        IPropertySymbol property = root
+            .GetMembers()
+            .OfType<IPropertySymbol>()
+            .First(candidate => candidate.Name == "PropertyOnly");
         INamedTypeSymbol graphifyAttribute = context.GetTypeByMetadataName("Graphify.GraphifyAttribute");
         INamedTypeSymbol traverseAttribute = context.GetTypeByMetadataName("Graphify.TraverseAttribute");
 
@@ -204,12 +226,24 @@ public sealed class WhenSemanticExtensionsAreCalled
 
         // Assert
         _ = graphify.ShouldNotBeNull();
-        root.HasAttribute(GraphifyAttributeGenerator.Name).ShouldBeTrue();
-        property.HasAttribute(TraverseAttributeGenerator.Name).ShouldBeTrue();
-        graphifyAttribute.IsGraphify().ShouldBeTrue();
-        traverseAttribute.IsTraverse().ShouldBeTrue();
-        graphifyAttribute.IsAttribute(GraphifyAttributeGenerator.Name).ShouldBeTrue();
-        traverseAttribute.IsAttribute(TraverseAttributeGenerator.Name).ShouldBeTrue();
+        root
+            .HasAttribute(GraphifyAttributeGenerator.Name)
+            .ShouldBeTrue();
+        property
+            .HasAttribute(TraverseAttributeGenerator.Name)
+            .ShouldBeTrue();
+        graphifyAttribute
+            .IsGraphify()
+            .ShouldBeTrue();
+        traverseAttribute
+            .IsTraverse()
+            .ShouldBeTrue();
+        graphifyAttribute
+            .IsAttribute(GraphifyAttributeGenerator.Name)
+            .ShouldBeTrue();
+        traverseAttribute
+            .IsAttribute(TraverseAttributeGenerator.Name)
+            .ShouldBeTrue();
     }
 
     [Test]
@@ -218,8 +252,14 @@ public sealed class WhenSemanticExtensionsAreCalled
         // Arrange
         var context = RoslynTestContext.Create(Source);
         INamedTypeSymbol root = context.GetTypeByMetadataName("Sample.Root");
-        IPropertySymbol numbers = root.GetMembers().OfType<IPropertySymbol>().First(candidate => candidate.Name == "Numbers");
-        IPropertySymbol name = root.GetMembers().OfType<IPropertySymbol>().First(candidate => candidate.Name == "Name");
+        IPropertySymbol numbers = root
+            .GetMembers()
+            .OfType<IPropertySymbol>()
+            .First(candidate => candidate.Name == "Numbers");
+        IPropertySymbol name = root
+            .GetMembers()
+            .OfType<IPropertySymbol>()
+            .First(candidate => candidate.Name == "Name");
 
         // Act
         bool numberSequence = numbers.Type.IsSequence(root, depth: 4, level: 0, out Element? element);
@@ -240,7 +280,10 @@ public sealed class WhenSemanticExtensionsAreCalled
         var context = RoslynTestContext.Create(Source);
         INamedTypeSymbol root = context.GetTypeByMetadataName("Sample.Root");
         AttributeData graphify = root.GetAttribute(GraphifyAttributeGenerator.Name)!;
-        IPropertySymbol property = root.GetMembers().OfType<IPropertySymbol>().First(candidate => candidate.Name == "PropertyOnly");
+        IPropertySymbol property = root
+            .GetMembers()
+            .OfType<IPropertySymbol>()
+            .First(candidate => candidate.Name == "PropertyOnly");
         AttributeData traverse = property.GetAttribute(TraverseAttributeGenerator.Name)!;
 
         // Act
@@ -278,7 +321,10 @@ public sealed class WhenSemanticExtensionsAreCalled
         // Arrange
         var context = RoslynTestContext.Create(Source);
         INamedTypeSymbol root = context.GetTypeByMetadataName("Sample.Root");
-        IPropertySymbol numbers = root.GetMembers().OfType<IPropertySymbol>().First(candidate => candidate.Name == "Numbers");
+        IPropertySymbol numbers = root
+            .GetMembers()
+            .OfType<IPropertySymbol>()
+            .First(candidate => candidate.Name == "Numbers");
 
         // Act
         var property = numbers.ToProperty(depth: 4, level: 0, TraverseScope.All);
@@ -298,9 +344,18 @@ public sealed class WhenSemanticExtensionsAreCalled
         // Arrange
         var context = RoslynTestContext.Create(Source);
         INamedTypeSymbol root = context.GetTypeByMetadataName("Sample.Root");
-        IPropertySymbol propertyOnly = root.GetMembers().OfType<IPropertySymbol>().First(candidate => candidate.Name == "PropertyOnly");
-        IPropertySymbol child = root.GetMembers().OfType<IPropertySymbol>().First(candidate => candidate.Name == "Child");
-        IPropertySymbol ignored = root.GetMembers().OfType<IPropertySymbol>().First(candidate => candidate.Name == "Ignored");
+        IPropertySymbol propertyOnly = root
+            .GetMembers()
+            .OfType<IPropertySymbol>()
+            .First(candidate => candidate.Name == "PropertyOnly");
+        IPropertySymbol child = root
+            .GetMembers()
+            .OfType<IPropertySymbol>()
+            .First(candidate => candidate.Name == "Child");
+        IPropertySymbol ignored = root
+            .GetMembers()
+            .OfType<IPropertySymbol>()
+            .First(candidate => candidate.Name == "Ignored");
 
         // Act
         TraverseScope propertyScope = propertyOnly.GetTraverseScope();
@@ -326,10 +381,19 @@ public sealed class WhenSemanticExtensionsAreCalled
 
         // Assert
         declaration.ShouldBe("partial class");
-        internalAnnotated.HasContract().ShouldBeTrue();
-        context.GetTypeByMetadataName("Sample.Root").HasRegistration().ShouldBeTrue();
-        internalAnnotated.HasSupportedAccessibility().ShouldBeTrue();
-        privateAnnotated.HasSupportedAccessibility().ShouldBeFalse();
+        internalAnnotated
+            .HasContract()
+            .ShouldBeTrue();
+        context
+            .GetTypeByMetadataName("Sample.Root")
+            .HasRegistration()
+            .ShouldBeTrue();
+        internalAnnotated
+            .HasSupportedAccessibility()
+            .ShouldBeTrue();
+        privateAnnotated
+            .HasSupportedAccessibility()
+            .ShouldBeFalse();
     }
 
     [Test]

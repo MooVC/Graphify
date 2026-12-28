@@ -8,7 +8,7 @@ namespace Graphify.Semantics.INamedTypeSymbolExtensionsTests
         public void GivenNullSubjectThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = INamedTypeSymbolExtensions.HasSupportedAccessibility(null!);
+            Action act = () => _ = INamedTypeSymbolExtensions.HasSupportedAccessibility(default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

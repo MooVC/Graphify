@@ -20,7 +20,7 @@ namespace Graphify.Model.NodeTests
         public void GivenNullPropertyInCollectionThenArgumentExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = Node.Create([null!], 1);
+            Action act = () => _ = Node.Create([default!], 1);
 
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();

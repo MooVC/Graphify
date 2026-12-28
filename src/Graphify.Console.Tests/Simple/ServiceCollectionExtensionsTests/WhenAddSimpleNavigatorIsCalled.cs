@@ -6,7 +6,7 @@ namespace Graphify.Console.Simple.ServiceCollectionExtensionsTests
         public void GivenNullServicesThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = ServiceCollectionExtensions.AddSimpleNavigator(null!);
+            Action act = () => _ = ServiceCollectionExtensions.AddSimpleNavigator(default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

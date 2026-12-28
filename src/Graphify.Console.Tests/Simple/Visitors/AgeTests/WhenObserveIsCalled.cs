@@ -8,7 +8,7 @@ namespace Graphify.Console.Simple.Visitors.AgeTests
         public void GivenNullInstanceThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = new Age().Observe(null!, CancellationToken.None);
+            Action act = () => _ = new Age().Observe(default!, CancellationToken.None);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

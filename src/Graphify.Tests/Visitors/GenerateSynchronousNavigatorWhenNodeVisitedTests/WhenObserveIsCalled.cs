@@ -8,7 +8,7 @@ namespace Graphify.Visitors.GenerateSynchronousNavigatorWhenNodeVisitedTests
         public void GivenNullInstanceThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = new GenerateSynchronousNavigatorWhenNodeVisited().Observe(null!);
+            Action act = () => _ = new GenerateSynchronousNavigatorWhenNodeVisited().Observe(default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

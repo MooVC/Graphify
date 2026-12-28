@@ -9,7 +9,7 @@ namespace Graphify.Syntax.SubjectExtensionsTests
         public void GivenNullSubjectThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = SubjectExtensions.ToNavigatorSource(null!, "navigate", "invoke", "property", false);
+            Action act = () => _ = SubjectExtensions.ToNavigatorSource(default!, "navigate", "invoke", "property", false);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
@@ -18,7 +18,7 @@ namespace Graphify.Syntax.SubjectExtensionsTests
         }
 
         [Test]
-        [Arguments((string?)null)]
+        [Arguments(default(string?))]
         [Arguments("")]
         [Arguments("   ")]
         public void GivenBlankNavigateBodyThenArgumentExceptionIsThrown(string? value)
@@ -33,7 +33,7 @@ namespace Graphify.Syntax.SubjectExtensionsTests
         }
 
         [Test]
-        [Arguments((string?)null)]
+        [Arguments(default(string?))]
         [Arguments("")]
         [Arguments("   ")]
         public void GivenBlankInvokeBodyThenArgumentExceptionIsThrown(string? value)
@@ -48,7 +48,7 @@ namespace Graphify.Syntax.SubjectExtensionsTests
         }
 
         [Test]
-        [Arguments((string?)null)]
+        [Arguments(default(string?))]
         [Arguments("")]
         [Arguments("   ")]
         public void GivenBlankPropertyCallThenArgumentExceptionIsThrown(string? value)

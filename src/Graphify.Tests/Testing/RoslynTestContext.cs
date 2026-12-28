@@ -36,7 +36,9 @@ internal sealed class RoslynTestContext
         var compilation = CSharpCompilation.Create(
             assemblyName: "Graphify.Tests.Dynamic",
             syntaxTrees: [tree],
-            references: references.DistinctBy(reference => reference.Display).ToImmutableArray(),
+            references: references
+                .DistinctBy(reference => reference.Display)
+                .ToImmutableArray(),
             options: new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 
         return new RoslynTestContext(compilation, tree);

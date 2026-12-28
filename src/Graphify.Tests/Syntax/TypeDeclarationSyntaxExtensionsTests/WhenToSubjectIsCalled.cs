@@ -9,7 +9,7 @@ namespace Graphify.Syntax.TypeDeclarationSyntaxExtensionsTests
         public void GivenNullSyntaxThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = TypeDeclarationSyntaxExtensions.ToSubject(null!, null!, CancellationToken.None);
+            Action act = () => _ = TypeDeclarationSyntaxExtensions.ToSubject(default!, default!, CancellationToken.None);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
@@ -21,7 +21,7 @@ namespace Graphify.Syntax.TypeDeclarationSyntaxExtensionsTests
         public void GivenNullCompilationThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = TypeDeclarationSyntaxExtensions.ToSubject(SyntaxFactory.ClassDeclaration("Sample"), null!, CancellationToken.None);
+            Action act = () => _ = TypeDeclarationSyntaxExtensions.ToSubject(SyntaxFactory.ClassDeclaration("Sample"), default!, CancellationToken.None);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

@@ -8,7 +8,7 @@ namespace Graphify.Semantics.ISymbolExtensionsTests
         public void GivenNullSubjectThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = ISymbolExtensions.IsTraverse(null!);
+            Action act = () => _ = ISymbolExtensions.IsTraverse(default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

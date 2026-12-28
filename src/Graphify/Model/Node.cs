@@ -59,7 +59,7 @@ namespace Graphify.Model
 
             foreach (Property property in properties)
             {
-                var node = new Node(property, null, ancestors, path, method);
+                var node = new Node(property, default, ancestors, path, method);
                 nodes.Add(node);
 
                 ImmutableArray<Predecessor> parents = ancestors.Add(Predecessor.From(property));

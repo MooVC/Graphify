@@ -8,7 +8,7 @@ namespace Graphify.StringExtensionsTests
         public void GivenNullInputThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = StringExtensions.Indent(null!);
+            Action act = () => _ = StringExtensions.Indent(default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
@@ -44,7 +44,7 @@ namespace Graphify.StringExtensionsTests
         public void GivenNullWhitespaceThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = string.Empty.Indent(whitespace: null!);
+            Action act = () => _ = string.Empty.Indent(whitespace: default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

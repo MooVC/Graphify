@@ -8,7 +8,7 @@ namespace Graphify.Semantics.INamedTypeSymbolExtensionsTests
         public void GivenNullSymbolThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = INamedTypeSymbolExtensions.HasGraphify(null!, out _, out _);
+            Action act = () => _ = INamedTypeSymbolExtensions.HasGraphify(default!, out _, out _);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

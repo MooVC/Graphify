@@ -10,7 +10,7 @@ namespace Graphify.Semantics.INamedTypeSymbolExtensionsTests
         public void GivenNullSubjectThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = INamedTypeSymbolExtensions.ToSubject(null!, 1, Modes.Synchronous, [], false);
+            Action act = () => _ = INamedTypeSymbolExtensions.ToSubject(default!, 1, Modes.Synchronous, [], false);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
@@ -46,7 +46,7 @@ namespace Graphify.Semantics.INamedTypeSymbolExtensionsTests
         public void GivenNullEnclosingDeclarationInCollectionThenArgumentExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = INamedTypeSymbolExtensions.ToSubject(Substitute.For<INamedTypeSymbol>(), 1, Modes.Synchronous, [null!], false);
+            Action act = () => _ = INamedTypeSymbolExtensions.ToSubject(Substitute.For<INamedTypeSymbol>(), 1, Modes.Synchronous, [default!], false);
 
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();

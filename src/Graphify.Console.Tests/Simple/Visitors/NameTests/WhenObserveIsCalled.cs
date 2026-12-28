@@ -8,7 +8,7 @@ namespace Graphify.Console.Simple.Visitors.NameTests
         public void GivenNullInstanceThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = new Name().Observe(null!, CancellationToken.None);
+            Action act = () => _ = new Name().Observe(default!, CancellationToken.None);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

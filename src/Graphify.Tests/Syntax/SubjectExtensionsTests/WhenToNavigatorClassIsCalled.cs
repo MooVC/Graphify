@@ -8,7 +8,7 @@ namespace Graphify.Syntax.SubjectExtensionsTests
         public void GivenNullSubjectThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = SubjectExtensions.ToNavigatorClass(null!);
+            Action act = () => _ = SubjectExtensions.ToNavigatorClass(default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

@@ -8,7 +8,7 @@ namespace Graphify.Syntax.TypeDeclarationSyntaxExtensionsTests
         public void GivenNullSyntaxThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = TypeDeclarationSyntaxExtensions.HasGenerics(null!);
+            Action act = () => _ = TypeDeclarationSyntaxExtensions.HasGenerics(default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

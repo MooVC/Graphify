@@ -11,7 +11,7 @@ public sealed class WhenObserveIsCalled
     public void GivenNullInstanceThenArgumentNullExceptionIsThrown()
     {
         // Act
-        Action act = () => _ = new GenerateGraphNodeWhenNodeVisited().Observe(null!);
+        Action act = () => _ = new GenerateGraphNodeWhenNodeVisited().Observe(default!);
 
         // Assert
         ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
@@ -20,7 +20,7 @@ public sealed class WhenObserveIsCalled
     }
 
     [Test]
-    [Arguments((string?)null)]
+    [Arguments(default(string?))]
     [Arguments("_")]
     [Arguments("Graph")]
     public void GivenInternalPropertyThenGraphAndValueDeclarationsAreInternal(string? prefix)
@@ -52,7 +52,9 @@ public sealed class WhenObserveIsCalled
         var node = new Subject.Graph.Nodes.Node(graphNodes, 0, subject, nodes[0]);
 
         // Act
-        Source generated = visitor.Observe(node).Single();
+        Source generated = visitor
+            .Observe(node)
+            .Single();
 
         // Assert
         string code = generated.Code.ToString();
@@ -99,9 +101,13 @@ public sealed class WhenObserveIsCalled
         var node = new Subject.Graph.Nodes.Node(graphNodes, index, subject, nodes[index]);
 
         // Act
-        Source generated = visitor.Observe(node).Single();
+        Source generated = visitor
+            .Observe(node)
+            .Single();
 
         // Assert
-        generated.Code.ToString().ShouldContain("internal partial class Secret");
+        generated.Code
+            .ToString()
+            .ShouldContain("internal partial class Secret");
     }
 }

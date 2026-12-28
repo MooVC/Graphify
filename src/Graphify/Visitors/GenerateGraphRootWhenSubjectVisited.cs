@@ -39,14 +39,21 @@ namespace Graphify.Visitors
                 field = new string('_', prefixLength) + "root";
             }
 
-            Snippet code = Class.Undefined.Named(subject.GraphName)
+            Snippet code = Class.Undefined
+                .Named(subject.GraphName)
                 .WithScope(subject.Accessibility.ToScope())
                 .WithExtensibility(Modifiers.Sealed)
                 .Implements(contract)
-                .WithFields(storage => storage.Named(field).OfType(root).WithScope(Scopes.Private).IsReadOnly(true))
+                .WithFields(storage => storage
+                    .Named(field)
+                    .OfType(root)
+                    .WithScope(Scopes.Private)
+                    .IsReadOnly(true))
                 .WithConstructors(constructor => constructor
                     .WithScope(Scopes.Internal)
-                    .WithParameters(parameter => parameter.Named(RootPropertyName).OfType(root))
+                    .WithParameters(parameter => parameter
+                        .Named(RootPropertyName)
+                        .OfType(root))
                     .WithBody(Snippet.From($"{field} = root;")))
                 .WithProperties(property => property
                     .Named(RootPropertyName)

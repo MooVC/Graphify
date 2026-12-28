@@ -9,7 +9,7 @@ namespace Graphify.Semantics.ISymbolExtensionsTests
         public void GivenNullSymbolThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = ISymbolExtensions.GetAttribute(null!, "Graphify");
+            Action act = () => _ = ISymbolExtensions.GetAttribute(default!, "Graphify");
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
@@ -18,7 +18,7 @@ namespace Graphify.Semantics.ISymbolExtensionsTests
         }
 
         [Test]
-        [Arguments((string?)null)]
+        [Arguments(default(string?))]
         [Arguments("")]
         [Arguments("   ")]
         public void GivenBlankNameThenArgumentExceptionIsThrown(string? value)

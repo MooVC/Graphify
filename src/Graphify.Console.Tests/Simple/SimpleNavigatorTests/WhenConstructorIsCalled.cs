@@ -6,7 +6,7 @@ namespace Graphify.Console.Simple.SimpleNavigatorTests
         public void GivenNullProviderThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = new SimpleNavigator(null!);
+            Action act = () => _ = new SimpleNavigator(default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

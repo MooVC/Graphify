@@ -9,7 +9,7 @@ namespace Graphify.Syntax.SubjectExtensionsTests
         public void GivenNullSubjectThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = SubjectExtensions.ToObserverType(null!, typeof(string), typeof(int));
+            Action act = () => _ = SubjectExtensions.ToObserverType(default!, typeof(string), typeof(int));
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
@@ -21,7 +21,7 @@ namespace Graphify.Syntax.SubjectExtensionsTests
         public void GivenNullInstanceThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = SubjectExtensions.ToObserverType(new Subject(), null!, typeof(int));
+            Action act = () => _ = SubjectExtensions.ToObserverType(new Subject(), default!, typeof(int));
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
@@ -33,7 +33,7 @@ namespace Graphify.Syntax.SubjectExtensionsTests
         public void GivenNullResultThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = SubjectExtensions.ToObserverType(new Subject(), typeof(string), null!);
+            Action act = () => _ = SubjectExtensions.ToObserverType(new Subject(), typeof(string), default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

@@ -51,7 +51,8 @@
             Symbol targets = typeof(AttributeTargets);
             string targetType = targets.ToSnippet(Configuration.Options);
             Symbol modes = (Name: "Modes", Qualifier: "Graphify");
-            var code = Class.Undefined.Named($"{Name}Attribute")
+            var code = Class.Undefined
+                .Named($"{Name}Attribute")
                 .DerivesFrom(typeof(Attribute))
                 .WithExtensibility(Modifiers.Sealed)
                 .IsPartial(false)
@@ -70,13 +71,15 @@
                     DeclareProperty("PropertyPrefix", typeof(string)))
                 .ToSnippet(Configuration.Options);
 
-            return code.Prepend(Configuration.Options, Snippet.From(ModesDeclaration), Snippet.Blank)
+            return code
+                .Prepend(Configuration.Options, Snippet.From(ModesDeclaration), Snippet.Blank)
                 .Block(Configuration.Options, "namespace Graphify");
         }
 
         private static Property DeclareProperty(string name, Symbol type)
         {
-            return Property.Undefined.Named(name)
+            return Property.Undefined
+                .Named(name)
                 .OfType(type)
                 .WithBehaviours(accessors => accessors.WithSet(setter => setter.WithMode(Property.Methods.Setter.Modes.Set)));
         }

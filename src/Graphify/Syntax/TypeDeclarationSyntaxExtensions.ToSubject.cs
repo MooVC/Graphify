@@ -69,9 +69,10 @@
         private static string GetStringOption(INamedTypeSymbol type, SemanticModel model, string name, string defaultValue, CancellationToken cancellationToken)
         {
             AttributeData attribute = type.GetAttribute(GraphifyAttributeGenerator.Name);
+            var syntax = attribute?.ApplicationSyntaxReference?.GetSyntax(cancellationToken) as AttributeSyntax;
+            bool hasArgumentList = syntax?.ArgumentList is object;
 
-            if (!(attribute?.ApplicationSyntaxReference?.GetSyntax(cancellationToken) is AttributeSyntax syntax)
-                || syntax.ArgumentList is null)
+            if (!hasArgumentList)
             {
                 return defaultValue;
             }

@@ -9,7 +9,7 @@ namespace Graphify.Semantics.ITypeSymbolExtensionsTests
         public void GivenNullTypeThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = ITypeSymbolExtensions.IsSequence(null!, Substitute.For<ITypeSymbol>(), 1, 0, out _);
+            Action act = () => _ = ITypeSymbolExtensions.IsSequence(default!, Substitute.For<ITypeSymbol>(), 1, 0, out _);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
@@ -21,7 +21,7 @@ namespace Graphify.Semantics.ITypeSymbolExtensionsTests
         public void GivenNullContainerThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = ITypeSymbolExtensions.IsSequence(Substitute.For<ITypeSymbol>(), null!, 1, 0, out _);
+            Action act = () => _ = ITypeSymbolExtensions.IsSequence(Substitute.For<ITypeSymbol>(), default!, 1, 0, out _);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

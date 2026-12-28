@@ -49,22 +49,7 @@
 
                 foreach (Property property in properties)
                 {
-                    if (property.Scope == TraverseScope.Property)
-                    {
-                        property.Properties = ImmutableArray<Property>.Empty;
-
-                        if (property.Element is object)
-                        {
-                            property.Element.Properties = ImmutableArray<Property>.Empty;
-                        }
-
-                        continue;
-                    }
-
-                    if (!property.Symbol.Equals(current, SymbolEqualityComparer.Default))
-                    {
-                        property.Properties = property.Symbol.GetAllProperties(depth, level);
-                    }
+                    PopulateChildProperties(property, current, depth, level);
                 }
 
                 all.AddRange(properties);
@@ -93,6 +78,26 @@
                 .Where(candidate => candidate.Scope != TraverseScope.None)
                 .Select(candidate => candidate.Property.ToProperty(depth, level, candidate.Scope))
                 .ToImmutableArray();
+        }
+
+        private static void PopulateChildProperties(Property property, ITypeSymbol container, byte depth, byte level)
+        {
+            if (property.Scope == TraverseScope.Property)
+            {
+                property.Properties = ImmutableArray<Property>.Empty;
+
+                if (property.Element is object)
+                {
+                    property.Element.Properties = ImmutableArray<Property>.Empty;
+                }
+
+                return;
+            }
+
+            if (!property.Symbol.Equals(container, SymbolEqualityComparer.Default))
+            {
+                property.Properties = property.Symbol.GetAllProperties(depth, level);
+            }
         }
     }
 }

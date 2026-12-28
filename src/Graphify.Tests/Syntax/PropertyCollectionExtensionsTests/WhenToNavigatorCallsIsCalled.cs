@@ -21,7 +21,7 @@ namespace Graphify.Syntax.PropertyCollectionExtensionsTests
         public void GivenNullMethodThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = PropertyCollectionExtensions.ToNavigatorCalls([], null!, string.Empty, "property");
+            Action act = () => _ = PropertyCollectionExtensions.ToNavigatorCalls([], default!, string.Empty, "property");
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
@@ -33,7 +33,7 @@ namespace Graphify.Syntax.PropertyCollectionExtensionsTests
         public void GivenNullArgumentsThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = PropertyCollectionExtensions.ToNavigatorCalls([], string.Empty, null!, "property");
+            Action act = () => _ = PropertyCollectionExtensions.ToNavigatorCalls([], string.Empty, default!, "property");
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
@@ -42,7 +42,7 @@ namespace Graphify.Syntax.PropertyCollectionExtensionsTests
         }
 
         [Test]
-        [Arguments((string?)null)]
+        [Arguments(default(string?))]
         [Arguments("")]
         [Arguments("   ")]
         public void GivenBlankPropertyCallThenArgumentExceptionIsThrown(string? value)
@@ -57,7 +57,7 @@ namespace Graphify.Syntax.PropertyCollectionExtensionsTests
         }
 
         [Test]
-        [Arguments((string?)null)]
+        [Arguments(default(string?))]
         [Arguments("")]
         [Arguments("   ")]
         public void GivenBlankElementCallThenArgumentExceptionIsThrown(string? value)
@@ -75,7 +75,7 @@ namespace Graphify.Syntax.PropertyCollectionExtensionsTests
         public void GivenNullPropertyInCollectionThenArgumentExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = PropertyCollectionExtensions.ToNavigatorCalls([null!], string.Empty, string.Empty, "property");
+            Action act = () => _ = PropertyCollectionExtensions.ToNavigatorCalls([default!], string.Empty, string.Empty, "property");
 
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();

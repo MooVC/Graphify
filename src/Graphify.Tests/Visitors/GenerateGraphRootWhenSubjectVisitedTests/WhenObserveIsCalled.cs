@@ -8,7 +8,7 @@ namespace Graphify.Visitors.GenerateGraphRootWhenSubjectVisitedTests
         public void GivenNullInstanceThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = new GenerateGraphRootWhenSubjectVisited().Observe(null!);
+            Action act = () => _ = new GenerateGraphRootWhenSubjectVisited().Observe(default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

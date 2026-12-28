@@ -18,8 +18,8 @@ namespace Graphify.Syntax
             string method,
             string arguments,
             string propertyCall,
-            Element element = null,
-            string elementCall = null)
+            Element element = default,
+            string elementCall = default)
         {
             _ = properties.MustNotBeDefault(message: ToNavigatorCallsPropertiesInitialized);
             _ = properties.MustNotContainNull(message: ToNavigatorCallsPropertiesWithoutNulls);

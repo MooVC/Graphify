@@ -9,7 +9,7 @@ namespace Graphify.Syntax.NodeExtensionsTests
         public void GivenNullNodeThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = NodeExtensions.ToNavigatorSource(null!, new Subject(), "body", "property", "element", false);
+            Action act = () => _ = NodeExtensions.ToNavigatorSource(default!, new Subject(), "body", "property", "element", false);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
@@ -24,7 +24,7 @@ namespace Graphify.Syntax.NodeExtensionsTests
             Node node = Node.Create([new Property()], 1)[0];
 
             // Act
-            Action act = () => _ = NodeExtensions.ToNavigatorSource(node, null!, "body", "property", "element", false);
+            Action act = () => _ = NodeExtensions.ToNavigatorSource(node, default!, "body", "property", "element", false);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
@@ -33,7 +33,7 @@ namespace Graphify.Syntax.NodeExtensionsTests
         }
 
         [Test]
-        [Arguments((string?)null)]
+        [Arguments(default(string?))]
         [Arguments("")]
         [Arguments("   ")]
         public void GivenBlankTemplateThenArgumentExceptionIsThrown(string? value)
@@ -51,7 +51,7 @@ namespace Graphify.Syntax.NodeExtensionsTests
         }
 
         [Test]
-        [Arguments((string?)null)]
+        [Arguments(default(string?))]
         [Arguments("")]
         [Arguments("   ")]
         public void GivenBlankPropertyCallThenArgumentExceptionIsThrown(string? value)
@@ -69,7 +69,7 @@ namespace Graphify.Syntax.NodeExtensionsTests
         }
 
         [Test]
-        [Arguments((string?)null)]
+        [Arguments(default(string?))]
         [Arguments("")]
         [Arguments("   ")]
         public void GivenBlankElementCallThenArgumentExceptionIsThrown(string? value)

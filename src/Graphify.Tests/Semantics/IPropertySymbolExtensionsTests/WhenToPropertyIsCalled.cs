@@ -10,7 +10,7 @@ namespace Graphify.Semantics.IPropertySymbolExtensionsTests
         public void GivenNullPropertyThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = IPropertySymbolExtensions.ToProperty(null!, 1, 0, TraverseScope.All);
+            Action act = () => _ = IPropertySymbolExtensions.ToProperty(default!, 1, 0, TraverseScope.All);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

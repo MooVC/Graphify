@@ -6,7 +6,7 @@ namespace Graphify.Console.NavigatorExtensionsTests
         public void GivenNullProviderThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = NavigatorExtensions.HasVisitors<string>(null!, out _);
+            Action act = () => _ = NavigatorExtensions.HasVisitors<string>(default!, out _);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

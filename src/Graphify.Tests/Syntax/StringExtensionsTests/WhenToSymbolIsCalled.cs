@@ -11,14 +11,16 @@ namespace Graphify.Syntax.StringExtensionsTests
         public void GivenAttributeSuffixedTypeThenItsSpellingIsPreserved(string spelling)
         {
             // Act
-            string result = spelling.ToSymbol().ToSnippet(Configuration.Options);
+            string result = spelling
+                .ToSymbol()
+                .ToSnippet(Configuration.Options);
 
             // Assert
             result.ShouldBe(spelling);
         }
 
         [Test]
-        [Arguments((string?)null)]
+        [Arguments(default(string?))]
         [Arguments("")]
         [Arguments("   ")]
         public void GivenBlankSpellingThenArgumentExceptionIsThrown(string? value)

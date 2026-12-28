@@ -19,12 +19,16 @@ namespace Graphify.Syntax
             Symbol collection = (Name: "IServiceCollection", Qualifier: "Microsoft.Extensions.DependencyInjection");
             var body = Snippet.From(Configuration.Options, string.Format(GenerateBody, contract, subject.Qualify(name)));
 
-            var code = Class.Undefined.Named(RegistrationClassName)
+            var code = Class.Undefined
+                .Named(RegistrationClassName)
                 .IsStatic(true)
                 .WithMethods(registration => registration
                     .Named(method)
                     .WithExtensibility(Modifiers.Static)
-                    .Accepts(parameter => parameter.Named("Services").OfType(collection).WithModifier(Parameter.Modes.This))
+                    .Accepts(parameter => parameter
+                        .Named("Services")
+                        .OfType(collection)
+                        .WithModifier(Parameter.Modes.This))
                     .Returns(Result.Void.OfType(collection))
                     .WithBody(body))
                 .ToSnippet(Configuration.Options);

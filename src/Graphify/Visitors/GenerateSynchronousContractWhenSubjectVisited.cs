@@ -35,10 +35,14 @@ namespace Graphify.Visitors
             string name = GetNavigatorContractName(subject.Name);
             var root = subject.Type.ToSymbol();
 
-            Method navigate = "Navigate".ToNavigationMethod(asynchronous: false)
-                .Accepts(parameter => parameter.Named("Root").OfType(root));
+            Method navigate = "Navigate"
+                .ToNavigationMethod(asynchronous: false)
+                .Accepts(parameter => parameter
+                    .Named("Root")
+                    .OfType(root));
 
-            var code = Interface.Undefined.Named(name)
+            var code = Interface.Undefined
+                .Named(name)
                 .WithScope(subject.Accessibility.ToScope())
                 .WithMethods(navigate)
                 .ToSnippet(Configuration.Options);

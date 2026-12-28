@@ -8,7 +8,7 @@ namespace Graphify.Syntax.SnippetExtensionsTests
         public void GivenNullCodeThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = SnippetExtensions.GuardAsync(null!);
+            Action act = () => _ = SnippetExtensions.GuardAsync(default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

@@ -8,7 +8,7 @@ namespace Graphify.Syntax.TypeDeclarationSyntaxExtensionsTests
         public void GivenNullSyntaxThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = TypeDeclarationSyntaxExtensions.IsPartial(null!);
+            Action act = () => _ = TypeDeclarationSyntaxExtensions.IsPartial(default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

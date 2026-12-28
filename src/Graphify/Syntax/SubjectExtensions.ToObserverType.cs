@@ -23,7 +23,10 @@ namespace Graphify.Syntax
 
             string name = $"{InterfaceNamePrefix}{subject.Name}{VisitorTypeSuffix}";
 
-            return subject.Qualify(name).ToSymbol().WithArguments(instance, result);
+            return subject
+                .Qualify(name)
+                .ToSymbol()
+                .WithArguments(instance, result);
         }
     }
 }

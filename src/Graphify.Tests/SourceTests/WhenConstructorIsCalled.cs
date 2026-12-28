@@ -9,7 +9,7 @@ namespace Graphify.SourceTests
         public void GivenNullCodeThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = new Source(null!, "Sample");
+            Action act = () => _ = new Source(default!, "Sample");
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
@@ -18,7 +18,7 @@ namespace Graphify.SourceTests
         }
 
         [Test]
-        [Arguments((string?)null)]
+        [Arguments(default(string?))]
         [Arguments("")]
         [Arguments("   ")]
         public void GivenBlankHintThenArgumentExceptionIsThrown(string? value)

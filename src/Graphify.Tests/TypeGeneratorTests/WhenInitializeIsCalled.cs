@@ -2,6 +2,7 @@ namespace Graphify.TypeGeneratorTests
 {
     using System.IO;
     using System.Reflection;
+    using Graphify.Testing;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp;
     using Microsoft.CodeAnalysis.Emit;
@@ -52,7 +53,9 @@ namespace Graphify.TypeGeneratorTests
             // Assert
             result.Diagnostics.ShouldBeEmpty();
             emitted.Success.ShouldBeTrue(string.Join(Environment.NewLine, emitted.Diagnostics));
-            result.GeneratedTrees.Select(tree => tree.ToString()).ShouldBe(expected.GeneratedTrees.Select(tree => tree.ToString()));
+            result.GeneratedTrees
+                .Select(tree => tree.ToString())
+                .ShouldBe(expected.GeneratedTrees.Select(tree => tree.ToString()));
         }
 
         [Test]
@@ -81,7 +84,9 @@ namespace Graphify.TypeGeneratorTests
             // Assert
             result.Diagnostics.ShouldBeEmpty();
             emitted.Success.ShouldBeTrue(string.Join(Environment.NewLine, emitted.Diagnostics));
-            result.GeneratedTrees.Select(tree => tree.ToString()).ShouldBe(expected.GeneratedTrees.Select(tree => tree.ToString()));
+            result.GeneratedTrees
+                .Select(tree => tree.ToString())
+                .ShouldBe(expected.GeneratedTrees.Select(tree => tree.ToString()));
         }
 
         [Test]
@@ -110,7 +115,9 @@ namespace Graphify.TypeGeneratorTests
             result.Diagnostics.ShouldBeEmpty();
             emitted.Success.ShouldBeTrue(string.Join(Environment.NewLine, emitted.Diagnostics));
             var assembly = Assembly.Load(stream.ToArray());
-            MethodInfo method = assembly.GetType("Graphify.Testing.Probe")!.GetMethod("Navigate")!;
+            MethodInfo method = assembly
+                .GetType("Graphify.Testing.Probe")!
+                .GetMethod("Navigate")!;
             Func<Task<int[]>> navigate = method.CreateDelegate<Func<Task<int[]>>>();
             int[] observations = await navigate();
             observations.ShouldBe([FirstIndex, Amount]);
@@ -138,7 +145,10 @@ namespace Graphify.TypeGeneratorTests
             // Assert
             result.Diagnostics.ShouldBeEmpty();
             emitted.Success.ShouldBeTrue(string.Join(Environment.NewLine, emitted.Diagnostics));
-            compilation.GetTypeByMetadataName("Sample")!.GetTypeMembers(DefaultGraphName).ShouldBeEmpty();
+            compilation
+                .GetTypeByMetadataName("Sample")!
+                .GetTypeMembers(DefaultGraphName)
+                .ShouldBeEmpty();
         }
 
         [Test]
@@ -196,7 +206,9 @@ namespace Graphify.TypeGeneratorTests
             result.Diagnostics.ShouldBeEmpty();
             emitted.Success.ShouldBeTrue(string.Join(Environment.NewLine, emitted.Diagnostics));
             var assembly = Assembly.Load(stream.ToArray());
-            MethodInfo method = assembly.GetType("Graphify.Testing.Probe")!.GetMethod("Navigate")!;
+            MethodInfo method = assembly
+                .GetType("Graphify.Testing.Probe")!
+                .GetMethod("Navigate")!;
             Func<Task<int[]>> navigate = method.CreateDelegate<Func<Task<int[]>>>();
             int[] observations = await navigate();
             observations.ShouldBe([FirstIndex, Amount]);
@@ -231,8 +243,13 @@ namespace Graphify.TypeGeneratorTests
             Diagnostic diagnostic = result.Diagnostics.ShouldHaveSingleItem();
             diagnostic.Id.ShouldBe(diagnosticIdentifier);
             diagnostic.Severity.ShouldBe(DiagnosticSeverity.Error);
-            diagnostic.GetMessage().ShouldContain($"'{graphName}'");
-            result.Results.Single(generated => generated.Diagnostics.Any(candidate => candidate.Id == diagnosticIdentifier)).GeneratedSources.ShouldBeEmpty();
+            diagnostic
+                .GetMessage()
+                .ShouldContain($"'{graphName}'");
+            result.Results
+                .Single(generated => generated.Diagnostics.Any(candidate => candidate.Id == diagnosticIdentifier))
+                .GeneratedSources
+                .ShouldBeEmpty();
         }
 
         [Test]
@@ -261,20 +278,19 @@ namespace Graphify.TypeGeneratorTests
             Diagnostic diagnostic = result.Diagnostics.ShouldHaveSingleItem();
             diagnostic.Id.ShouldBe(diagnosticIdentifier);
             diagnostic.Severity.ShouldBe(DiagnosticSeverity.Error);
-            diagnostic.GetMessage().ShouldContain(prefix);
-            result.Results.Single(generated => generated.Diagnostics.Any(candidate => candidate.Id == diagnosticIdentifier)).GeneratedSources.ShouldBeEmpty();
+            diagnostic
+                .GetMessage()
+                .ShouldContain(prefix);
+            result.Results
+                .Single(generated => generated.Diagnostics.Any(candidate => candidate.Id == diagnosticIdentifier))
+                .GeneratedSources
+                .ShouldBeEmpty();
         }
 
         private static string CreateSource(bool asynchronous, string expression, string prefix, string? graphExpression = default, string graphName = DefaultGraphName)
         {
             string graphOption = graphExpression is null ? string.Empty : $", GraphName = {graphExpression}";
-            string mode = asynchronous ? "Asynchronous" : "Synchronous";
-            string returnType = asynchronous ? "IAsyncEnumerable<int>" : "IEnumerable<int>";
-            string parameters = asynchronous ? ", CancellationToken cancellationToken" : string.Empty;
-            string iteration = asynchronous ? "await foreach" : "foreach";
-            string navigate = asynchronous
-                ? "navigator.Navigate<int>(root, CancellationToken.None)"
-                : "navigator.Navigate<int>(root)";
+            (string mode, string returnType, string parameters, string iteration, string navigate) = NavigationSyntax.For(asynchronous);
 
             return $$"""
                 namespace Graphify.Testing
@@ -412,7 +428,9 @@ namespace Graphify.TypeGeneratorTests
         private static GeneratorDriverRunResult Generate(string source, out Compilation compilation)
         {
             var options = new CSharpParseOptions(LanguageVersion.CSharp14, preprocessorSymbols: ["NET5_0_OR_GREATER"]);
-            string[] assemblyPaths = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator);
+            string[] assemblyPaths = ((string)AppContext
+                .GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
+                .Split(Path.PathSeparator);
             string generatorPath = typeof(TypeGenerator).Assembly.Location;
             IEnumerable<PortableExecutableReference> references = assemblyPaths
                 .Where(path => !string.Equals(path, generatorPath, StringComparison.OrdinalIgnoreCase))

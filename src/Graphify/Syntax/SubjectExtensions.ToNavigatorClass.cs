@@ -17,7 +17,8 @@ namespace Graphify.Syntax
         {
             _ = subject.MustNotBeNull(message: ToNavigatorClassSubjectRequired);
 
-            return Class.Undefined.Named(GetNavigatorName(subject.Name))
+            return Class.Undefined
+                .Named(GetNavigatorName(subject.Name))
                 .WithScope(subject.Accessibility.ToScope())
                 .WithExtensibility(Modifiers.Sealed);
         }

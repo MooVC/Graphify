@@ -8,7 +8,7 @@ namespace Graphify.Console.Simple.Visitors.IsAdultTests
         public void GivenNullInstanceThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = new IsAdult().Observe(null!, CancellationToken.None);
+            Action act = () => _ = new IsAdult().Observe(default!, CancellationToken.None);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

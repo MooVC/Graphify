@@ -8,7 +8,7 @@ namespace Graphify.GraphifyAttributeAnalyzerTests
         public void GivenNullContextThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => new GraphifyAttributeAnalyzer().Initialize(null!);
+            Action act = () => new GraphifyAttributeAnalyzer().Initialize(default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

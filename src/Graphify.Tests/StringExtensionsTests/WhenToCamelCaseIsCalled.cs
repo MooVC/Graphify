@@ -3,7 +3,7 @@ namespace Graphify.StringExtensionsTests;
 public sealed class WhenToCamelCaseIsCalled
 {
     [Test]
-    [Arguments((string?)null)]
+    [Arguments(default(string?))]
     [Arguments("")]
     [Arguments("   ")]
     public void GivenNullOrWhitespaceThenEmptyStringIsReturned(string? name)

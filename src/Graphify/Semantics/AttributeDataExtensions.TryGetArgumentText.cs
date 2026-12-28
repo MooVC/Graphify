@@ -61,31 +61,25 @@
         {
             argumentText = string.Empty;
 
-            if (attribute.ApplicationSyntaxReference is null)
+            var syntax = attribute.ApplicationSyntaxReference?.GetSyntax() as AttributeSyntax;
+
+            if (syntax?.ArgumentList is null)
             {
                 return false;
             }
 
-            if (attribute.ApplicationSyntaxReference.GetSyntax() is AttributeSyntax syntax)
+            foreach (AttributeArgumentSyntax argument in syntax.ArgumentList.Arguments)
             {
-                if (syntax.ArgumentList is null || syntax.ArgumentList.Arguments.Count == 0)
+                if (!IsMatch(argument, name))
                 {
-                    return false;
+                    continue;
                 }
 
-                foreach (AttributeArgumentSyntax argument in syntax.ArgumentList.Arguments)
-                {
-                    if (!IsMatch(argument, name))
-                    {
-                        continue;
-                    }
+                argumentText = argument.Expression is LiteralExpressionSyntax literal && literal.IsKind(SyntaxKind.NumericLiteralExpression)
+                    ? literal.Token.ValueText
+                    : argument.Expression.ToString();
 
-                    argumentText = argument.Expression is LiteralExpressionSyntax literal && literal.IsKind(SyntaxKind.NumericLiteralExpression)
-                        ? literal.Token.ValueText
-                        : argument.Expression.ToString();
-
-                    return !string.IsNullOrWhiteSpace(argumentText);
-                }
+                return !string.IsNullOrWhiteSpace(argumentText);
             }
 
             return false;

@@ -8,7 +8,7 @@ namespace Graphify.Visitors.GenerateAsynchronousNavigatorWhenNodeVisitedTests
         public void GivenNullInstanceThenArgumentNullExceptionIsThrown()
         {
             // Act
-            Action act = () => _ = new GenerateAsynchronousNavigatorWhenNodeVisited().Observe(null!);
+            Action act = () => _ = new GenerateAsynchronousNavigatorWhenNodeVisited().Observe(default!);
 
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();

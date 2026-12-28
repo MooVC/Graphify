@@ -11,8 +11,9 @@ Graphify is a .NET Roslyn source generator that turns your object models into na
 
 ## Requirements
 
-- .NET 10 SDK or later for building projects that reference Graphify.
-- A C# language version that supports source generators and async streams (C# 8.0 or later).
+Graphify requires Roslyn 5.6 or later. Use Visual Studio 2026 version 18.6 or later, or build from the command line with .NET SDK 10.0.300 or later.
+
+These requirements apply to the build tools. Your project can still target earlier frameworks. The generated code requires C# 8.0 or later and support for async streams when using asynchronous navigation.
 
 ## Installation
 

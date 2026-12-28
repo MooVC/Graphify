@@ -1,6 +1,7 @@
 namespace Graphify.Syntax.TypeDeclarationSyntaxExtensionsTests
 {
     using Microsoft.CodeAnalysis.CSharp;
+    using static Graphify.Syntax.TypeDeclarationSyntaxExtensions_Resources;
 
     public sealed class WhenToSubjectIsCalled
     {
@@ -13,7 +14,7 @@ namespace Graphify.Syntax.TypeDeclarationSyntaxExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("syntax");
-            exception.Message.ShouldStartWith(TypeDeclarationSyntaxExtensions_ToSubject_Resources.ToSubjectSyntaxRequired);
+            exception.Message.ShouldStartWith(ToSubjectSyntaxRequired);
         }
 
         [Test]
@@ -25,7 +26,7 @@ namespace Graphify.Syntax.TypeDeclarationSyntaxExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("compilation");
-            exception.Message.ShouldStartWith(TypeDeclarationSyntaxExtensions_ToSubject_Resources.ToSubjectCompilationRequired);
+            exception.Message.ShouldStartWith(ToSubjectCompilationRequired);
         }
     }
 }

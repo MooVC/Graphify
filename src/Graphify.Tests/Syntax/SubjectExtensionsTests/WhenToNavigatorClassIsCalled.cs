@@ -1,5 +1,7 @@
 namespace Graphify.Syntax.SubjectExtensionsTests
 {
+    using static Graphify.Syntax.SubjectExtensions_Resources;
+
     public sealed class WhenToNavigatorClassIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.Syntax.SubjectExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("subject");
-            exception.Message.ShouldStartWith(SubjectExtensions_ToNavigatorClass_Resources.ToNavigatorClassSubjectRequired);
+            exception.Message.ShouldStartWith(ToNavigatorClassSubjectRequired);
         }
     }
 }

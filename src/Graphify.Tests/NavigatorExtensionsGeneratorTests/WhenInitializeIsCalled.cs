@@ -1,5 +1,7 @@
 namespace Graphify.NavigatorExtensionsGeneratorTests
 {
+    using static Graphify.NavigatorExtensionsGenerator_Resources;
+
     public sealed class WhenInitializeIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.NavigatorExtensionsGeneratorTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("context");
-            exception.Message.ShouldStartWith(NavigatorExtensionsGenerator_Resources.InitializeContextRequired);
+            exception.Message.ShouldStartWith(InitializeContextRequired);
         }
     }
 }

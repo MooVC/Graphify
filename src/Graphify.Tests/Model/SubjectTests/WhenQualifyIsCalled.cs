@@ -1,5 +1,7 @@
 namespace Graphify.Model.SubjectTests
 {
+    using static Graphify.Model.Subject_Resources;
+
     public sealed class WhenQualifyIsCalled
     {
         [Test]
@@ -14,7 +16,7 @@ namespace Graphify.Model.SubjectTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("name");
-            exception.Message.ShouldStartWith(Subject_Resources.QualifyNameRequired);
+            exception.Message.ShouldStartWith(QualifyNameRequired);
         }
     }
 }

@@ -22,14 +22,14 @@ namespace Graphify.Syntax {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    internal class SubjectExtensions_ToNavigatorSource_Resources {
+    internal class SubjectExtensions_Resources {
 
         private static global::System.Resources.ResourceManager resourceMan;
 
         private static global::System.Globalization.CultureInfo resourceCulture;
 
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        internal SubjectExtensions_ToNavigatorSource_Resources() {
+        internal SubjectExtensions_Resources() {
         }
 
         /// <summary>
@@ -39,7 +39,7 @@ namespace Graphify.Syntax {
         internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("Graphify.Syntax.SubjectExtensions.ToNavigatorSource.Resources", typeof(SubjectExtensions_ToNavigatorSource_Resources).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("Graphify.Syntax.SubjectExtensions.Resources", typeof(SubjectExtensions_Resources).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
@@ -61,11 +61,29 @@ namespace Graphify.Syntax {
         }
 
         /// <summary>
+        ///   Gets the GenerateBody resource.
+        /// </summary>
+        internal static string GenerateBody {
+            get {
+                return ResourceManager.GetString("GenerateBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Gets the GenerateConstructorBody resource.
         /// </summary>
         internal static string GenerateConstructorBody {
             get {
                 return ResourceManager.GetString("GenerateConstructorBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   A graph subject is required.
+        /// </summary>
+        internal static string ToNavigatorClassSubjectRequired {
+            get {
+                return ResourceManager.GetString("ToNavigatorClassSubjectRequired", resourceCulture);
             }
         }
 
@@ -102,6 +120,42 @@ namespace Graphify.Syntax {
         internal static string ToNavigatorSourceSubjectRequired {
             get {
                 return ResourceManager.GetString("ToNavigatorSourceSubjectRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   The observed instance type is required.
+        /// </summary>
+        internal static string ToObserverTypeInstanceRequired {
+            get {
+                return ResourceManager.GetString("ToObserverTypeInstanceRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   The visitor result type is required.
+        /// </summary>
+        internal static string ToObserverTypeResultRequired {
+            get {
+                return ResourceManager.GetString("ToObserverTypeResultRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   A graph subject is required.
+        /// </summary>
+        internal static string ToObserverTypeSubjectRequired {
+            get {
+                return ResourceManager.GetString("ToObserverTypeSubjectRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   A graph subject is required.
+        /// </summary>
+        internal static string ToRegistrationSourceSubjectRequired {
+            get {
+                return ResourceManager.GetString("ToRegistrationSourceSubjectRequired", resourceCulture);
             }
         }
     }

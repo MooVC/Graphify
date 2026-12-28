@@ -1,5 +1,7 @@
 namespace Graphify.GraphContractGeneratorTests
 {
+    using static Graphify.GraphContractGenerator_Resources;
+
     public sealed class WhenInitializeIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.GraphContractGeneratorTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("context");
-            exception.Message.ShouldStartWith(GraphContractGenerator_Resources.InitializeContextRequired);
+            exception.Message.ShouldStartWith(InitializeContextRequired);
         }
     }
 }

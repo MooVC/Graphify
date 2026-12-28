@@ -4,11 +4,8 @@
     using Graphify.Model;
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
-    using static Graphify.Semantics.ITypeSymbolExtensions_ToElement_Resources;
+    using static Graphify.Semantics.ITypeSymbolExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="ITypeSymbol"/>.
-    /// </summary>
     internal static partial class ITypeSymbolExtensions
     {
         /// <summary>

@@ -39,7 +39,7 @@ namespace Graphify.Model
             _ = properties.MustNotBeDefault(message: CreatePropertiesInitialized);
             _ = properties.MustNotContainNull(message: CreatePropertiesWithoutNulls);
 
-            var nodes = ImmutableArray.CreateBuilder<Node>();
+            ImmutableArray<Node>.Builder nodes = ImmutableArray.CreateBuilder<Node>();
             AddProperties(nodes, properties, ImmutableArray<Predecessor>.Empty, string.Empty, string.Empty, depth);
             return nodes.ToImmutable();
         }

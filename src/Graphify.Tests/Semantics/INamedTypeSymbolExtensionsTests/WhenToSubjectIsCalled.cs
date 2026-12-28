@@ -2,6 +2,7 @@ namespace Graphify.Semantics.INamedTypeSymbolExtensionsTests
 {
     using Graphify.Model;
     using Microsoft.CodeAnalysis;
+    using static Graphify.Semantics.INamedTypeSymbolExtensions_Resources;
 
     public sealed class WhenToSubjectIsCalled
     {
@@ -14,7 +15,7 @@ namespace Graphify.Semantics.INamedTypeSymbolExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("subject");
-            exception.Message.ShouldStartWith(INamedTypeSymbolExtensions_ToSubject_Resources.ToSubjectSubjectRequired);
+            exception.Message.ShouldStartWith(ToSubjectSubjectRequired);
         }
 
         [Test]
@@ -26,7 +27,7 @@ namespace Graphify.Semantics.INamedTypeSymbolExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("mode");
-            exception.Message.ShouldStartWith(INamedTypeSymbolExtensions_ToSubject_Resources.ToSubjectModeInvalid);
+            exception.Message.ShouldStartWith(ToSubjectModeInvalid);
         }
 
         [Test]
@@ -38,7 +39,7 @@ namespace Graphify.Semantics.INamedTypeSymbolExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("nesting");
-            exception.Message.ShouldStartWith(INamedTypeSymbolExtensions_ToSubject_Resources.ToSubjectNestingInitialized);
+            exception.Message.ShouldStartWith(ToSubjectNestingInitialized);
         }
 
         [Test]
@@ -50,7 +51,7 @@ namespace Graphify.Semantics.INamedTypeSymbolExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("nesting");
-            exception.Message.ShouldStartWith(INamedTypeSymbolExtensions_ToSubject_Resources.ToSubjectNestingWithoutNulls);
+            exception.Message.ShouldStartWith(ToSubjectNestingWithoutNulls);
         }
     }
 }

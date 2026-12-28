@@ -4,7 +4,7 @@ namespace Graphify.Syntax
     using Light.GuardClauses;
     using MooVC.Syntax.CSharp;
     using static Graphify.Names;
-    using static Graphify.Syntax.SubjectExtensions_ToNavigatorClass_Resources;
+    using static Graphify.Syntax.SubjectExtensions_Resources;
 
     internal static partial class SubjectExtensions
     {

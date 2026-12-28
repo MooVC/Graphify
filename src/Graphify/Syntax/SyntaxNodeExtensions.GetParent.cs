@@ -4,7 +4,7 @@
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.Diagnostics;
-    using static Graphify.Syntax.SyntaxNodeExtensions_GetParent_Resources;
+    using static Graphify.Syntax.SyntaxNodeExtensions_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="SyntaxNode"/>.

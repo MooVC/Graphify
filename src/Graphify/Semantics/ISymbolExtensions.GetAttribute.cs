@@ -3,7 +3,7 @@
     using System.Linq;
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
-    using static Graphify.Semantics.ISymbolExtensions_GetAttribute_Resources;
+    using static Graphify.Semantics.ISymbolExtensions_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ISymbol"/>.

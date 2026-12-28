@@ -1,6 +1,7 @@
 namespace Graphify.Syntax.AccessibilityExtensionsTests
 {
     using Microsoft.CodeAnalysis;
+    using static Graphify.Syntax.AccessibilityExtensions_Resources;
 
     public sealed class WhenToScopeIsCalled
     {
@@ -13,7 +14,7 @@ namespace Graphify.Syntax.AccessibilityExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("accessibility");
-            exception.Message.ShouldStartWith(AccessibilityExtensions_ToScope_Resources.ToScopeAccessibilityInvalid);
+            exception.Message.ShouldStartWith(ToScopeAccessibilityInvalid);
         }
     }
 }

@@ -1,6 +1,7 @@
 namespace Graphify.Syntax.NodeExtensionsTests
 {
     using Graphify.Model;
+    using static Graphify.Syntax.NodeExtensions_Resources;
 
     public sealed class WhenToNavigatorSourceIsCalled
     {
@@ -13,7 +14,7 @@ namespace Graphify.Syntax.NodeExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("node");
-            exception.Message.ShouldStartWith(NodeExtensions_ToNavigatorSource_Resources.ToNavigatorSourceNodeRequired);
+            exception.Message.ShouldStartWith(ToNavigatorSourceNodeRequired);
         }
 
         [Test]
@@ -28,7 +29,7 @@ namespace Graphify.Syntax.NodeExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("subject");
-            exception.Message.ShouldStartWith(NodeExtensions_ToNavigatorSource_Resources.ToNavigatorSourceSubjectRequired);
+            exception.Message.ShouldStartWith(ToNavigatorSourceSubjectRequired);
         }
 
         [Test]
@@ -46,7 +47,7 @@ namespace Graphify.Syntax.NodeExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("template");
-            exception.Message.ShouldStartWith(NodeExtensions_ToNavigatorSource_Resources.ToNavigatorSourceTemplateRequired);
+            exception.Message.ShouldStartWith(ToNavigatorSourceTemplateRequired);
         }
 
         [Test]
@@ -64,7 +65,7 @@ namespace Graphify.Syntax.NodeExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("propertyCall");
-            exception.Message.ShouldStartWith(NodeExtensions_ToNavigatorSource_Resources.ToNavigatorSourcePropertyCallRequired);
+            exception.Message.ShouldStartWith(ToNavigatorSourcePropertyCallRequired);
         }
 
         [Test]
@@ -82,7 +83,7 @@ namespace Graphify.Syntax.NodeExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("elementCall");
-            exception.Message.ShouldStartWith(NodeExtensions_ToNavigatorSource_Resources.ToNavigatorSourceElementCallRequired);
+            exception.Message.ShouldStartWith(ToNavigatorSourceElementCallRequired);
         }
     }
 }

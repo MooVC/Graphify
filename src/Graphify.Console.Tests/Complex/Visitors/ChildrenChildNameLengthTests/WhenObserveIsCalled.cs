@@ -1,5 +1,7 @@
 namespace Graphify.Console.Complex.Visitors.ChildrenChildNameLengthTests
 {
+    using static Graphify.Console.Complex.Visitors.ChildrenChildNameLength_Resources;
+
     public sealed class WhenObserveIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.Console.Complex.Visitors.ChildrenChildNameLengthTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("instance");
-            exception.Message.ShouldStartWith(ChildrenChildNameLength_Resources.ObserveInstanceRequired);
+            exception.Message.ShouldStartWith(ObserveInstanceRequired);
         }
     }
 }

@@ -1,5 +1,7 @@
 namespace Graphify.Syntax.StringExtensionsTests
 {
+    using static Graphify.Syntax.StringExtensions_Resources;
+
     public sealed class WhenToNavigationMethodIsCalled
     {
         [Test]
@@ -14,7 +16,7 @@ namespace Graphify.Syntax.StringExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("name");
-            exception.Message.ShouldStartWith(StringExtensions_ToNavigationMethod_Resources.ToNavigationMethodNameRequired);
+            exception.Message.ShouldStartWith(ToNavigationMethodNameRequired);
         }
     }
 }

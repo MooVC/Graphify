@@ -3,6 +3,7 @@ namespace Graphify.Visitors.GenerateGraphNodeWhenNodeVisitedTests;
 using System.Collections.Immutable;
 using Graphify.Model;
 using Microsoft.CodeAnalysis;
+using static Graphify.Visitors.GenerateGraphNodeWhenNodeVisited_Resources;
 
 public sealed class WhenObserveIsCalled
 {
@@ -15,7 +16,7 @@ public sealed class WhenObserveIsCalled
         // Assert
         ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
         exception.ParamName.ShouldBe("instance");
-        exception.Message.ShouldStartWith(GenerateGraphNodeWhenNodeVisited_Resources.ObserveInstanceRequired);
+        exception.Message.ShouldStartWith(ObserveInstanceRequired);
     }
 
     [Test]

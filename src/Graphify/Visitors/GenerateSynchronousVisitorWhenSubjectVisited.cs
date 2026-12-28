@@ -33,7 +33,7 @@ namespace Graphify.Visitors
             }
 
             string name = string.Concat(InterfaceNamePrefix, subject.Name, VisitorTypeSuffix);
-            Symbol root = subject.Type.ToSymbol();
+            var root = subject.Type.ToSymbol();
             Symbol instanceType = (Qualification)"T";
             Symbol result = (Qualification)"TResult";
             Constraint constraint = root.ToGraphConstraint();
@@ -44,7 +44,7 @@ namespace Graphify.Visitors
             Method observe = Method.Undefined.Named("Observe")
                 .Accepts(parameter => parameter.Named("Instance").OfType(instanceType))
                 .Returns(Result.Void.OfType(result.ToSequence(asynchronous: false)));
-            Snippet code = Interface.Undefined.Named(declaration)
+            var code = Interface.Undefined.Named(declaration)
                 .WithScope(subject.Accessibility.ToScope())
                 .IsPartial(false)
                 .WithMethods(observe)

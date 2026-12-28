@@ -4,11 +4,8 @@
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using static Graphify.Names;
-    using static Graphify.Semantics.INamedTypeSymbolExtensions_HasContract_Resources;
+    using static Graphify.Semantics.INamedTypeSymbolExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         private const int ExpectedArityForContract = 0;

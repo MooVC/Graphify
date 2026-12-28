@@ -16,10 +16,10 @@
   <data name="ToNavigatorCallsPropertiesInitialized" xml:space="preserve">
     <value>The property collection must be initialized.</value>
   </data>
-  <data name="ToNavigatorCallsPropertyCallRequired" xml:space="preserve">
-    <value>A template for property navigation calls is required.</value>
-  </data>
   <data name="ToNavigatorCallsPropertiesWithoutNulls" xml:space="preserve">
     <value>The property collection cannot contain null entries.</value>
+  </data>
+  <data name="ToNavigatorCallsPropertyCallRequired" xml:space="preserve">
+    <value>A template for property navigation calls is required.</value>
   </data>
 </root>

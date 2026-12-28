@@ -1,5 +1,7 @@
 namespace Graphify.Semantics.INamedTypeSymbolExtensionsTests
 {
+    using static Graphify.Semantics.INamedTypeSymbolExtensions_Resources;
+
     public sealed class WhenHasContractIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.Semantics.INamedTypeSymbolExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("symbol");
-            exception.Message.ShouldStartWith(INamedTypeSymbolExtensions_HasContract_Resources.HasContractSymbolRequired);
+            exception.Message.ShouldStartWith(HasContractSymbolRequired);
         }
     }
 }

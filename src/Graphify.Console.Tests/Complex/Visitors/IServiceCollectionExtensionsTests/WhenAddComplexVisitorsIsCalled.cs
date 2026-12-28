@@ -1,5 +1,7 @@
 namespace Graphify.Console.Complex.Visitors.IServiceCollectionExtensionsTests
 {
+    using static Graphify.Console.Complex.Visitors.IServiceCollectionExtensions_Resources;
+
     public sealed class WhenAddComplexVisitorsIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.Console.Complex.Visitors.IServiceCollectionExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("services");
-            exception.Message.ShouldStartWith(IServiceCollectionExtensions_AddComplexVisitors_Resources.AddComplexVisitorsServicesRequired);
+            exception.Message.ShouldStartWith(AddComplexVisitorsServicesRequired);
         }
     }
 }

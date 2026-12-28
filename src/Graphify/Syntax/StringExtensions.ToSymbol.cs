@@ -3,7 +3,7 @@ namespace Graphify.Syntax
     using System;
     using Light.GuardClauses;
     using MooVC.Syntax.CSharp;
-    using static Graphify.Syntax.StringExtensions_ToSymbol_Resources;
+    using static Graphify.Syntax.StringExtensions_Resources;
     using Attribute = System.Attribute;
 
     /// <summary>

@@ -5,11 +5,8 @@ namespace Graphify.Syntax
     using MooVC.Syntax;
     using MooVC.Syntax.CSharp;
     using static Graphify.Names;
-    using static Graphify.Syntax.SubjectExtensions_ToRegistrationSource_Resources;
+    using static Graphify.Syntax.SubjectExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions for rendering a subject's navigator registration.
-    /// </summary>
     internal static partial class SubjectExtensions
     {
         public static Source ToRegistrationSource(this Subject subject, bool asynchronous)

@@ -70,11 +70,11 @@ namespace Graphify {
         }
 
         /// <summary>
-        ///   Gets the Modes resource.
+        ///   Gets the ModesDeclaration resource.
         /// </summary>
-        internal static string Modes {
+        internal static string ModesDeclaration {
             get {
-                return ResourceManager.GetString("Modes", resourceCulture);
+                return ResourceManager.GetString("ModesDeclaration", resourceCulture);
             }
         }
 

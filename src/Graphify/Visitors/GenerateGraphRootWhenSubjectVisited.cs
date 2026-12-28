@@ -39,7 +39,7 @@ namespace Graphify.Visitors
                 field = new string('_', prefixLength) + "root";
             }
 
-            var code = Class.Undefined.Named(subject.GraphName)
+            Snippet code = Class.Undefined.Named(subject.GraphName)
                 .WithScope(subject.Accessibility.ToScope())
                 .WithExtensibility(Modifiers.Sealed)
                 .Implements(contract)

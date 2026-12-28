@@ -2,7 +2,7 @@ namespace Graphify.Syntax
 {
     using Light.GuardClauses;
     using MooVC.Syntax.CSharp;
-    using static Graphify.Syntax.StringExtensions_ToNavigationMethod_Resources;
+    using static Graphify.Syntax.StringExtensions_Resources;
 
     internal static partial class StringExtensions
     {

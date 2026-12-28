@@ -1,5 +1,7 @@
 namespace Graphify.Console.Complex.Visitors.ChildrenChildTests
 {
+    using static Graphify.Console.Complex.Visitors.ChildrenChild_Resources;
+
     public sealed class WhenObserveIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.Console.Complex.Visitors.ChildrenChildTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("instance");
-            exception.Message.ShouldStartWith(ChildrenChild_Resources.ObserveInstanceRequired);
+            exception.Message.ShouldStartWith(ObserveInstanceRequired);
         }
     }
 }

@@ -2,6 +2,7 @@ namespace Graphify.Semantics.IPropertySymbolExtensionsTests
 {
     using Graphify.Model;
     using Microsoft.CodeAnalysis;
+    using static Graphify.Semantics.IPropertySymbolExtensions_Resources;
 
     public sealed class WhenToPropertyIsCalled
     {
@@ -14,7 +15,7 @@ namespace Graphify.Semantics.IPropertySymbolExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("property");
-            exception.Message.ShouldStartWith(IPropertySymbolExtensions_ToProperty_Resources.ToPropertyPropertyRequired);
+            exception.Message.ShouldStartWith(ToPropertyPropertyRequired);
         }
 
         [Test]
@@ -26,7 +27,7 @@ namespace Graphify.Semantics.IPropertySymbolExtensionsTests
             // Assert
             ArgumentOutOfRangeException exception = act.ShouldThrow<ArgumentOutOfRangeException>();
             exception.ParamName.ShouldBe("level");
-            exception.Message.ShouldStartWith(IPropertySymbolExtensions_ToProperty_Resources.ToPropertyLevelExceedsDepth);
+            exception.Message.ShouldStartWith(ToPropertyLevelExceedsDepth);
         }
 
         [Test]
@@ -38,7 +39,7 @@ namespace Graphify.Semantics.IPropertySymbolExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("scope");
-            exception.Message.ShouldStartWith(IPropertySymbolExtensions_ToProperty_Resources.ToPropertyScopeInvalid);
+            exception.Message.ShouldStartWith(ToPropertyScopeInvalid);
         }
     }
 }

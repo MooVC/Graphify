@@ -2,7 +2,7 @@ namespace Graphify.Syntax
 {
     using Light.GuardClauses;
     using MooVC.Syntax.CSharp;
-    using static Graphify.Syntax.SymbolExtensions_ToGraphConstraint_Resources;
+    using static Graphify.Syntax.SymbolExtensions_Resources;
 
     internal static partial class SymbolExtensions
     {

@@ -1,5 +1,7 @@
 namespace Graphify.Syntax.SymbolExtensionsTests
 {
+    using static Graphify.Syntax.SymbolExtensions_Resources;
+
     public sealed class WhenToGraphConstraintIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.Syntax.SymbolExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("subject");
-            exception.Message.ShouldStartWith(SymbolExtensions_ToGraphConstraint_Resources.ToGraphConstraintSubjectRequired);
+            exception.Message.ShouldStartWith(ToGraphConstraintSubjectRequired);
         }
     }
 }

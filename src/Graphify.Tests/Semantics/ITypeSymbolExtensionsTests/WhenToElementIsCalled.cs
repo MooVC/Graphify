@@ -1,6 +1,7 @@
 namespace Graphify.Semantics.ITypeSymbolExtensionsTests
 {
     using Microsoft.CodeAnalysis;
+    using static Graphify.Semantics.ITypeSymbolExtensions_Resources;
 
     public sealed class WhenToElementIsCalled
     {
@@ -13,7 +14,7 @@ namespace Graphify.Semantics.ITypeSymbolExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("type");
-            exception.Message.ShouldStartWith(ITypeSymbolExtensions_ToElement_Resources.ToElementTypeRequired);
+            exception.Message.ShouldStartWith(ToElementTypeRequired);
         }
 
         [Test]
@@ -25,7 +26,7 @@ namespace Graphify.Semantics.ITypeSymbolExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("container");
-            exception.Message.ShouldStartWith(ITypeSymbolExtensions_ToElement_Resources.ToElementContainerRequired);
+            exception.Message.ShouldStartWith(ToElementContainerRequired);
         }
 
         [Test]
@@ -37,7 +38,7 @@ namespace Graphify.Semantics.ITypeSymbolExtensionsTests
             // Assert
             ArgumentOutOfRangeException exception = act.ShouldThrow<ArgumentOutOfRangeException>();
             exception.ParamName.ShouldBe("level");
-            exception.Message.ShouldStartWith(ITypeSymbolExtensions_ToElement_Resources.ToElementLevelExceedsDepth);
+            exception.Message.ShouldStartWith(ToElementLevelExceedsDepth);
         }
     }
 }

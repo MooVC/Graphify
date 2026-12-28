@@ -5,6 +5,7 @@ namespace Graphify.TypeGeneratorTests
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp;
     using Microsoft.CodeAnalysis.Emit;
+    using static Graphify.TypeGenerator_Resources;
 
     public sealed class WhenInitializeIsCalled
     {
@@ -22,7 +23,7 @@ namespace Graphify.TypeGeneratorTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("context");
-            exception.Message.ShouldStartWith(TypeGenerator_Resources.InitializeContextRequired);
+            exception.Message.ShouldStartWith(InitializeContextRequired);
         }
 
         [Test]

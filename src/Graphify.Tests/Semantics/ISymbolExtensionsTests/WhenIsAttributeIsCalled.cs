@@ -1,5 +1,6 @@
 namespace Graphify.Semantics.ISymbolExtensionsTests
 {
+    using static Graphify.Semantics.ISymbolExtensions_Resources;
     using ISymbol = Microsoft.CodeAnalysis.ISymbol;
 
     public sealed class WhenIsAttributeIsCalled
@@ -13,7 +14,7 @@ namespace Graphify.Semantics.ISymbolExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("subject");
-            exception.Message.ShouldStartWith(ISymbolExtensions_IsAttribute_Resources.IsAttributeSubjectRequired);
+            exception.Message.ShouldStartWith(IsAttributeSubjectRequired);
         }
 
         [Test]
@@ -28,7 +29,7 @@ namespace Graphify.Semantics.ISymbolExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("name");
-            exception.Message.ShouldStartWith(ISymbolExtensions_IsAttribute_Resources.IsAttributeNameRequired);
+            exception.Message.ShouldStartWith(IsAttributeNameRequired);
         }
     }
 }

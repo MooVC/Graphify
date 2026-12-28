@@ -2,7 +2,7 @@ namespace Graphify.Console.Simple.Visitors;
 
 using Light.GuardClauses;
 using Microsoft.Extensions.DependencyInjection;
-using static Graphify.Console.Simple.Visitors.IServiceCollectionExtensions_AddSimpleVisitors_Resources;
+using static Graphify.Console.Simple.Visitors.IServiceCollectionExtensions_Resources;
 
 /// <summary>
 /// Provides dependency injection registrations for simple visitors.

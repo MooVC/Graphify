@@ -49,7 +49,7 @@
         {
             Symbol targets = typeof(AttributeTargets);
             Symbol scope = (Name: "TraverseScope", Qualifier: "Graphify");
-            Snippet code = Class.Undefined.Named($"{Name}Attribute")
+            var code = Class.Undefined.Named($"{Name}Attribute")
                 .DerivesFrom(typeof(Attribute))
                 .WithExtensibility(Modifiers.Sealed)
                 .IsPartial(false)
@@ -66,7 +66,7 @@
                     .WithDefault($"{scope.ToSnippet(Configuration.Options)}.All;"))
                 .ToSnippet(Configuration.Options);
 
-            return code.Prepend(Configuration.Options, Snippet.From(TraverseAttributeGenerator_Resources.Scope), Snippet.Blank)
+            return code.Prepend(Configuration.Options, Snippet.From(Scope), Snippet.Blank)
                 .Block(Configuration.Options, "namespace Graphify");
         }
 

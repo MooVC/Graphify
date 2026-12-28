@@ -2,6 +2,7 @@ namespace Graphify.Syntax.SyntaxNodeExtensionsTests
 {
     using Microsoft.CodeAnalysis.CSharp;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
+    using static Graphify.Syntax.SyntaxNodeExtensions_Resources;
 
     public sealed class WhenGetParentIsCalled
     {
@@ -14,7 +15,7 @@ namespace Graphify.Syntax.SyntaxNodeExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("syntax");
-            exception.Message.ShouldStartWith(SyntaxNodeExtensions_GetParent_Resources.GetParentSyntaxRequired);
+            exception.Message.ShouldStartWith(GetParentSyntaxRequired);
         }
 
         [Test]
@@ -26,7 +27,7 @@ namespace Graphify.Syntax.SyntaxNodeExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("syntax");
-            exception.Message.ShouldStartWith(SyntaxNodeExtensions_GetParent_Resources.GetParentSyntaxRequired);
+            exception.Message.ShouldStartWith(GetParentSyntaxRequired);
         }
 
         [Test]
@@ -38,7 +39,7 @@ namespace Graphify.Syntax.SyntaxNodeExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("context");
-            exception.Message.ShouldStartWith(SyntaxNodeExtensions_GetParent_Resources.GetParentContextInitialized);
+            exception.Message.ShouldStartWith(GetParentContextInitialized);
         }
 
         [Test]
@@ -50,7 +51,7 @@ namespace Graphify.Syntax.SyntaxNodeExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("context");
-            exception.Message.ShouldStartWith(SyntaxNodeExtensions_GetParent_Resources.GetParentContextInitialized);
+            exception.Message.ShouldStartWith(GetParentContextInitialized);
         }
     }
 }

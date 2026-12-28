@@ -4,10 +4,10 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
-  <data name="GetPropertiesLevelExceedsDepth" xml:space="preserve">
-    <value>The current graph level cannot exceed the maximum depth.</value>
+  <data name="ToNavigationMethodNameRequired" xml:space="preserve">
+    <value>A navigation method name is required.</value>
   </data>
-  <data name="GetPropertiesTypeRequired" xml:space="preserve">
-    <value>A type symbol is required.</value>
+  <data name="ToSymbolSpellingRequired" xml:space="preserve">
+    <value>A type name is required to create a symbol.</value>
   </data>
 </root>

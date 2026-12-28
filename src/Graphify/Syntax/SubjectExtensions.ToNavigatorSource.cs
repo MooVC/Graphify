@@ -6,10 +6,10 @@ namespace Graphify.Syntax
     using MooVC.Syntax;
     using MooVC.Syntax.CSharp;
     using static Graphify.Names;
-    using static Graphify.Syntax.SubjectExtensions_ToNavigatorSource_Resources;
+    using static Graphify.Syntax.SubjectExtensions_Resources;
 
     /// <summary>
-    /// Provides extensions for rendering a subject's navigator.
+    /// Provides extensions for generating a subject's navigator, visitor type and service registration.
     /// </summary>
     internal static partial class SubjectExtensions
     {

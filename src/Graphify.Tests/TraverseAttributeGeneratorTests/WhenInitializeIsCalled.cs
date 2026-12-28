@@ -1,5 +1,7 @@
 namespace Graphify.TraverseAttributeGeneratorTests
 {
+    using static Graphify.TraverseAttributeGenerator_Resources;
+
     public sealed class WhenInitializeIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.TraverseAttributeGeneratorTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("context");
-            exception.Message.ShouldStartWith(TraverseAttributeGenerator_Resources.InitializeContextRequired);
+            exception.Message.ShouldStartWith(InitializeContextRequired);
         }
     }
 }

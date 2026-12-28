@@ -128,6 +128,38 @@ _ = global::Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExt
 
 return global::Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton&lt;{1}&gt;(services);</value>
   </data>
+  <data name="GenerateConstructorBody" xml:space="preserve">
+    <value>if (global::System.Object.ReferenceEquals(provider, null))
+{
+    throw new global::System.ArgumentNullException(nameof(provider), "A service provider is required for navigation.");
+}
+
+_provider = provider;</value>
+  </data>
+  <data name="ToNavigatorClassSubjectRequired" xml:space="preserve">
+    <value>A graph subject is required.</value>
+  </data>
+  <data name="ToNavigatorSourceInvokeBodyRequired" xml:space="preserve">
+    <value>A template for visitor invocation is required.</value>
+  </data>
+  <data name="ToNavigatorSourceNavigateBodyRequired" xml:space="preserve">
+    <value>A template for the navigation method is required.</value>
+  </data>
+  <data name="ToNavigatorSourcePropertyCallRequired" xml:space="preserve">
+    <value>A template for property navigation calls is required.</value>
+  </data>
+  <data name="ToNavigatorSourceSubjectRequired" xml:space="preserve">
+    <value>A graph subject is required.</value>
+  </data>
+  <data name="ToObserverTypeInstanceRequired" xml:space="preserve">
+    <value>The observed instance type is required.</value>
+  </data>
+  <data name="ToObserverTypeResultRequired" xml:space="preserve">
+    <value>The visitor result type is required.</value>
+  </data>
+  <data name="ToObserverTypeSubjectRequired" xml:space="preserve">
+    <value>A graph subject is required.</value>
+  </data>
   <data name="ToRegistrationSourceSubjectRequired" xml:space="preserve">
     <value>A graph subject is required.</value>
   </data>

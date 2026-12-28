@@ -6,6 +6,7 @@ using Graphify.Semantics;
 using Graphify.Testing;
 using Microsoft.CodeAnalysis;
 using Microsoft.Extensions.DependencyInjection;
+using static Graphify.Semantics.AttributeDataExtensions_Resources;
 
 public sealed class WhenSemanticExtensionsAreCalled
 {
@@ -268,7 +269,7 @@ public sealed class WhenSemanticExtensionsAreCalled
         // Assert
         ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
         exception.ParamName.ShouldBe(nameof(attribute));
-        exception.Message.ShouldStartWith(AttributeDataExtensions_TryGetArgumentText_Resources.TryGetArgumentTextAttributeRequired);
+        exception.Message.ShouldStartWith(TryGetArgumentTextAttributeRequired);
     }
 
     [Test]

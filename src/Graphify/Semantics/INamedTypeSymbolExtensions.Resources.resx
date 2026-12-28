@@ -4,16 +4,31 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="GetDeclarationSubjectRequired" xml:space="preserve">
+    <value>A named type symbol is required.</value>
+  </data>
+  <data name="HasContractSymbolRequired" xml:space="preserve">
+    <value>A named type symbol is required.</value>
+  </data>
+  <data name="HasGraphifySymbolRequired" xml:space="preserve">
+    <value>A named type symbol is required.</value>
+  </data>
+  <data name="HasRegistrationSymbolRequired" xml:space="preserve">
+    <value>A named type symbol is required.</value>
+  </data>
+  <data name="HasSupportedAccessibilitySubjectRequired" xml:space="preserve">
+    <value>A named type symbol is required.</value>
+  </data>
   <data name="ToSubjectModeInvalid" xml:space="preserve">
     <value>The navigation mode must be synchronous or asynchronous.</value>
   </data>
   <data name="ToSubjectNestingInitialized" xml:space="preserve">
     <value>The enclosing declaration collection must be initialized.</value>
   </data>
-  <data name="ToSubjectSubjectRequired" xml:space="preserve">
-    <value>A named type symbol is required.</value>
-  </data>
   <data name="ToSubjectNestingWithoutNulls" xml:space="preserve">
     <value>The enclosing declaration collection cannot contain null entries.</value>
+  </data>
+  <data name="ToSubjectSubjectRequired" xml:space="preserve">
+    <value>A named type symbol is required.</value>
   </data>
 </root>

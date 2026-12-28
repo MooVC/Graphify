@@ -1,5 +1,7 @@
 namespace Graphify.Model.NodeTests
 {
+    using static Graphify.Model.Node_Resources;
+
     public sealed class WhenCreateIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.Model.NodeTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("properties");
-            exception.Message.ShouldStartWith(Node_Resources.CreatePropertiesInitialized);
+            exception.Message.ShouldStartWith(CreatePropertiesInitialized);
         }
 
         [Test]
@@ -23,7 +25,7 @@ namespace Graphify.Model.NodeTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("properties");
-            exception.Message.ShouldStartWith(Node_Resources.CreatePropertiesWithoutNulls);
+            exception.Message.ShouldStartWith(CreatePropertiesWithoutNulls);
         }
     }
 }

@@ -7,4 +7,13 @@
   <data name="HasGenericsSyntaxRequired" xml:space="preserve">
     <value>A type declaration is required.</value>
   </data>
+  <data name="IsPartialSyntaxRequired" xml:space="preserve">
+    <value>A type declaration is required.</value>
+  </data>
+  <data name="ToSubjectCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to resolve the type declaration.</value>
+  </data>
+  <data name="ToSubjectSyntaxRequired" xml:space="preserve">
+    <value>A type declaration is required.</value>
+  </data>
 </root>

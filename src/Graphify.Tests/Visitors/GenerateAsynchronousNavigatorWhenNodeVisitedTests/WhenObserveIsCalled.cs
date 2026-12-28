@@ -1,5 +1,7 @@
 namespace Graphify.Visitors.GenerateAsynchronousNavigatorWhenNodeVisitedTests
 {
+    using static Graphify.Visitors.GenerateAsynchronousNavigatorWhenNodeVisited_Resources;
+
     public sealed class WhenObserveIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.Visitors.GenerateAsynchronousNavigatorWhenNodeVisitedTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("instance");
-            exception.Message.ShouldStartWith(GenerateAsynchronousNavigatorWhenNodeVisited_Resources.ObserveInstanceRequired);
+            exception.Message.ShouldStartWith(ObserveInstanceRequired);
         }
     }
 }

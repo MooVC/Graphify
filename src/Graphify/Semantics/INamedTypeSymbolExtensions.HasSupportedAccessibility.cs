@@ -2,11 +2,8 @@
 {
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
-    using static Graphify.Semantics.INamedTypeSymbolExtensions_HasSupportedAccessibility_Resources;
+    using static Graphify.Semantics.INamedTypeSymbolExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         /// <summary>

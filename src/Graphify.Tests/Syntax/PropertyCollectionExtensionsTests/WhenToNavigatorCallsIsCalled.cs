@@ -1,6 +1,7 @@
 namespace Graphify.Syntax.PropertyCollectionExtensionsTests
 {
     using Graphify.Model;
+    using static Graphify.Syntax.PropertyCollectionExtensions_Resources;
 
     public sealed class WhenToNavigatorCallsIsCalled
     {
@@ -13,7 +14,7 @@ namespace Graphify.Syntax.PropertyCollectionExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("properties");
-            exception.Message.ShouldStartWith(PropertyCollectionExtensions_ToNavigatorCalls_Resources.ToNavigatorCallsPropertiesInitialized);
+            exception.Message.ShouldStartWith(ToNavigatorCallsPropertiesInitialized);
         }
 
         [Test]
@@ -25,7 +26,7 @@ namespace Graphify.Syntax.PropertyCollectionExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("method");
-            exception.Message.ShouldStartWith(PropertyCollectionExtensions_ToNavigatorCalls_Resources.ToNavigatorCallsMethodRequired);
+            exception.Message.ShouldStartWith(ToNavigatorCallsMethodRequired);
         }
 
         [Test]
@@ -37,7 +38,7 @@ namespace Graphify.Syntax.PropertyCollectionExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("arguments");
-            exception.Message.ShouldStartWith(PropertyCollectionExtensions_ToNavigatorCalls_Resources.ToNavigatorCallsArgumentsRequired);
+            exception.Message.ShouldStartWith(ToNavigatorCallsArgumentsRequired);
         }
 
         [Test]
@@ -52,7 +53,7 @@ namespace Graphify.Syntax.PropertyCollectionExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("propertyCall");
-            exception.Message.ShouldStartWith(PropertyCollectionExtensions_ToNavigatorCalls_Resources.ToNavigatorCallsPropertyCallRequired);
+            exception.Message.ShouldStartWith(ToNavigatorCallsPropertyCallRequired);
         }
 
         [Test]
@@ -67,7 +68,7 @@ namespace Graphify.Syntax.PropertyCollectionExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("elementCall");
-            exception.Message.ShouldStartWith(PropertyCollectionExtensions_ToNavigatorCalls_Resources.ToNavigatorCallsElementCallRequired);
+            exception.Message.ShouldStartWith(ToNavigatorCallsElementCallRequired);
         }
 
         [Test]
@@ -79,7 +80,7 @@ namespace Graphify.Syntax.PropertyCollectionExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("properties");
-            exception.Message.ShouldStartWith(PropertyCollectionExtensions_ToNavigatorCalls_Resources.ToNavigatorCallsPropertiesWithoutNulls);
+            exception.Message.ShouldStartWith(ToNavigatorCallsPropertiesWithoutNulls);
         }
     }
 }

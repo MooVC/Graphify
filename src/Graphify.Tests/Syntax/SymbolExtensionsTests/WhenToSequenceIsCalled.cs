@@ -1,5 +1,7 @@
 namespace Graphify.Syntax.SymbolExtensionsTests
 {
+    using static Graphify.Syntax.SymbolExtensions_Resources;
+
     public sealed class WhenToSequenceIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.Syntax.SymbolExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("element");
-            exception.Message.ShouldStartWith(SymbolExtensions_ToSequence_Resources.ToSequenceElementRequired);
+            exception.Message.ShouldStartWith(ToSequenceElementRequired);
         }
     }
 }

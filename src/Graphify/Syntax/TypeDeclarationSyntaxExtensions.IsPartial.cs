@@ -5,11 +5,8 @@
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
-    using static Graphify.Syntax.TypeDeclarationSyntaxExtensions_IsPartial_Resources;
+    using static Graphify.Syntax.TypeDeclarationSyntaxExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="TypeDeclarationSyntax"/>.
-    /// </summary>
     internal static partial class TypeDeclarationSyntaxExtensions
     {
         /// <summary>

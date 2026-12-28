@@ -1,5 +1,7 @@
 namespace Graphify.Semantics.IPropertySymbolExtensionsTests
 {
+    using static Graphify.Semantics.IPropertySymbolExtensions_Resources;
+
     public sealed class WhenGetDeclarationIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.Semantics.IPropertySymbolExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("property");
-            exception.Message.ShouldStartWith(IPropertySymbolExtensions_GetDeclaration_Resources.GetDeclarationPropertyRequired);
+            exception.Message.ShouldStartWith(GetDeclarationPropertyRequired);
         }
     }
 }

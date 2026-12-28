@@ -1,6 +1,7 @@
 namespace Graphify.Syntax.SubjectExtensionsTests
 {
     using Graphify.Model;
+    using static Graphify.Syntax.SubjectExtensions_Resources;
 
     public sealed class WhenToObserverTypeIsCalled
     {
@@ -13,7 +14,7 @@ namespace Graphify.Syntax.SubjectExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("subject");
-            exception.Message.ShouldStartWith(SubjectExtensions_ToObserverType_Resources.ToObserverTypeSubjectRequired);
+            exception.Message.ShouldStartWith(ToObserverTypeSubjectRequired);
         }
 
         [Test]
@@ -25,7 +26,7 @@ namespace Graphify.Syntax.SubjectExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("instance");
-            exception.Message.ShouldStartWith(SubjectExtensions_ToObserverType_Resources.ToObserverTypeInstanceRequired);
+            exception.Message.ShouldStartWith(ToObserverTypeInstanceRequired);
         }
 
         [Test]
@@ -37,7 +38,7 @@ namespace Graphify.Syntax.SubjectExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("result");
-            exception.Message.ShouldStartWith(SubjectExtensions_ToObserverType_Resources.ToObserverTypeResultRequired);
+            exception.Message.ShouldStartWith(ToObserverTypeResultRequired);
         }
     }
 }

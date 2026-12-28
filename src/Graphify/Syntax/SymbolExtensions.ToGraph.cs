@@ -2,7 +2,7 @@ namespace Graphify.Syntax
 {
     using Light.GuardClauses;
     using MooVC.Syntax.CSharp;
-    using static Graphify.Syntax.SymbolExtensions_ToGraph_Resources;
+    using static Graphify.Syntax.SymbolExtensions_Resources;
 
     /// <summary>
     /// Provides extensions for composing type references and constraints in generated declarations.

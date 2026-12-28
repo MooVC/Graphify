@@ -40,7 +40,7 @@ namespace Graphify.Visitors
 
             navigate = navigate.Accepts(NavigatorDeclarations.Cancellation);
 
-            Snippet code = Interface.Undefined.Named(name)
+            var code = Interface.Undefined.Named(name)
                 .WithScope(subject.Accessibility.ToScope())
                 .WithMethods(navigate)
                 .ToSnippet(Configuration.Options);

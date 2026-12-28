@@ -1,5 +1,7 @@
 namespace Graphify.GenerationServicesTests
 {
+    using static Graphify.GenerationServices_Resources;
+
     public sealed class WhenGetServiceIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.GenerationServicesTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("serviceType");
-            exception.Message.ShouldStartWith(GenerationServices_Resources.GetServiceServiceTypeRequired);
+            exception.Message.ShouldStartWith(GetServiceServiceTypeRequired);
         }
     }
 }

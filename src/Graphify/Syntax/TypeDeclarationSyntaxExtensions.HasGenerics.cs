@@ -2,11 +2,8 @@
 {
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
-    using static Graphify.Syntax.TypeDeclarationSyntaxExtensions_HasGenerics_Resources;
+    using static Graphify.Syntax.TypeDeclarationSyntaxExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="TypeDeclarationSyntax"/>.
-    /// </summary>
     internal static partial class TypeDeclarationSyntaxExtensions
     {
         /// <summary>

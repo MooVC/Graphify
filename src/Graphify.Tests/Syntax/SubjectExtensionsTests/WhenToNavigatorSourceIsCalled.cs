@@ -1,6 +1,7 @@
 namespace Graphify.Syntax.SubjectExtensionsTests
 {
     using Graphify.Model;
+    using static Graphify.Syntax.SubjectExtensions_Resources;
 
     public sealed class WhenToNavigatorSourceIsCalled
     {
@@ -13,7 +14,7 @@ namespace Graphify.Syntax.SubjectExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("subject");
-            exception.Message.ShouldStartWith(SubjectExtensions_ToNavigatorSource_Resources.ToNavigatorSourceSubjectRequired);
+            exception.Message.ShouldStartWith(ToNavigatorSourceSubjectRequired);
         }
 
         [Test]
@@ -28,7 +29,7 @@ namespace Graphify.Syntax.SubjectExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("navigateBody");
-            exception.Message.ShouldStartWith(SubjectExtensions_ToNavigatorSource_Resources.ToNavigatorSourceNavigateBodyRequired);
+            exception.Message.ShouldStartWith(ToNavigatorSourceNavigateBodyRequired);
         }
 
         [Test]
@@ -43,7 +44,7 @@ namespace Graphify.Syntax.SubjectExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("invokeBody");
-            exception.Message.ShouldStartWith(SubjectExtensions_ToNavigatorSource_Resources.ToNavigatorSourceInvokeBodyRequired);
+            exception.Message.ShouldStartWith(ToNavigatorSourceInvokeBodyRequired);
         }
 
         [Test]
@@ -58,7 +59,7 @@ namespace Graphify.Syntax.SubjectExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("propertyCall");
-            exception.Message.ShouldStartWith(SubjectExtensions_ToNavigatorSource_Resources.ToNavigatorSourcePropertyCallRequired);
+            exception.Message.ShouldStartWith(ToNavigatorSourcePropertyCallRequired);
         }
     }
 }

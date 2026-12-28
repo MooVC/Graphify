@@ -10,7 +10,7 @@
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
     using static Graphify.Names;
-    using static Graphify.Syntax.TypeDeclarationSyntaxExtensions_ToSubject_Resources;
+    using static Graphify.Syntax.TypeDeclarationSyntaxExtensions_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="TypeDeclarationSyntax"/>.

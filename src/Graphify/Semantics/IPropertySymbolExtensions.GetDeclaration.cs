@@ -2,7 +2,7 @@
 {
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
-    using static Graphify.Semantics.IPropertySymbolExtensions_GetDeclaration_Resources;
+    using static Graphify.Semantics.IPropertySymbolExtensions_Resources;
 
     internal static partial class IPropertySymbolExtensions
     {

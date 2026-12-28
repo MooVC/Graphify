@@ -4,13 +4,13 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
-  <data name="ToPropertyLevelExceedsDepth" xml:space="preserve">
-    <value>The current graph level cannot exceed the maximum depth.</value>
+  <data name="ToGraphConstraintSubjectRequired" xml:space="preserve">
+    <value>The graph subject type is required.</value>
   </data>
-  <data name="ToPropertyPropertyRequired" xml:space="preserve">
-    <value>A property symbol is required.</value>
+  <data name="ToGraphSubjectRequired" xml:space="preserve">
+    <value>The graph subject type is required.</value>
   </data>
-  <data name="ToPropertyScopeInvalid" xml:space="preserve">
-    <value>A defined traversal scope is required.</value>
+  <data name="ToSequenceElementRequired" xml:space="preserve">
+    <value>The sequence element type is required.</value>
   </data>
 </root>

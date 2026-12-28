@@ -5,11 +5,8 @@
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using static Graphify.Names;
-    using static Graphify.Semantics.INamedTypeSymbolExtensions_ToSubject_Resources;
+    using static Graphify.Semantics.INamedTypeSymbolExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         /// <summary>
@@ -21,11 +18,14 @@
         /// <param name="depth">
         /// The depth configured on the Graphify attribute.
         /// </param>
+        /// <param name="mode">
+        /// The synchronous or asynchronous traversal mode configured on the Graphify attribute.
+        /// </param>
         /// <param name="nesting">
-        /// The declaration syntax for the parents of the <paramref name="syntax"/>.
+        /// The types that contain <paramref name="subject"/>.
         /// </param>
         /// <param name="hasRegistration">
-        /// Indictaes whether or not the assembly within which <paramref name="subject"/> resides has registration references.
+        /// Indicates whether the assembly containing <paramref name="subject"/> has the references needed for registration.
         /// </param>
         /// <param name="propertyPrefix">
         /// The prefix applied to fixed graph properties.

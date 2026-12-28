@@ -6,7 +6,7 @@
     using Graphify.Model;
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
-    using static Graphify.Semantics.ITypeSymbolExtensions_GetProperties_Resources;
+    using static Graphify.Semantics.ITypeSymbolExtensions_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ITypeSymbol"/>.

@@ -1,5 +1,7 @@
 namespace Graphify.Visitors.GenerateSynchronousRegistrationWhenSubjectVisitedTests
 {
+    using static Graphify.Visitors.GenerateSynchronousRegistrationWhenSubjectVisited_Resources;
+
     public sealed class WhenObserveIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.Visitors.GenerateSynchronousRegistrationWhenSubjectVisitedTes
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("instance");
-            exception.Message.ShouldStartWith(GenerateSynchronousRegistrationWhenSubjectVisited_Resources.ObserveInstanceRequired);
+            exception.Message.ShouldStartWith(ObserveInstanceRequired);
         }
     }
 }

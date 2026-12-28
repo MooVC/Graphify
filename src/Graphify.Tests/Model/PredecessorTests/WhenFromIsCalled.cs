@@ -1,5 +1,7 @@
 namespace Graphify.Model.PredecessorTests
 {
+    using static Graphify.Model.Predecessor_Resources;
+
     public sealed class WhenFromIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.Model.PredecessorTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("element");
-            exception.Message.ShouldStartWith(Predecessor_Resources.FromElementRequired);
+            exception.Message.ShouldStartWith(FromElementRequired);
         }
 
         [Test]
@@ -26,7 +28,7 @@ namespace Graphify.Model.PredecessorTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("declaration");
-            exception.Message.ShouldStartWith(Predecessor_Resources.FromDeclarationRequired);
+            exception.Message.ShouldStartWith(FromDeclarationRequired);
         }
 
         [Test]
@@ -38,7 +40,7 @@ namespace Graphify.Model.PredecessorTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("property");
-            exception.Message.ShouldStartWith(Predecessor_Resources.FromPropertyRequired);
+            exception.Message.ShouldStartWith(FromPropertyRequired);
         }
     }
 }

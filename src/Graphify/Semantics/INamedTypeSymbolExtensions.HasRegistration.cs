@@ -5,11 +5,8 @@
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using static Graphify.Names;
-    using static Graphify.Semantics.INamedTypeSymbolExtensions_HasRegistration_Resources;
+    using static Graphify.Semantics.INamedTypeSymbolExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         private const int ExpectedParametersForRegistration = 1;
@@ -19,11 +16,11 @@
         /// </summary>
         /// <param name="symbol">The type symbol to check for an associated extension. Cannot be <see langword="null"/>.</param>
         /// <returns>
-        /// <see langword="true"> if a extension exists in the same namespace as the specified symbol;
-        /// otherwise, <see langword="false">.
+        /// <see langword="true"/> if an extension with the expected signature exists in the same namespace as the symbol,
+        /// otherwise <see langword="false"/>.
         /// </returns>
         /// <remarks>
-        /// It doesn't matter if the method actually performs registration; only that a method exists that conflicts with the expected signature.
+        /// The check considers only the signature of the method, regardless of whether it performs registration.
         /// </remarks>
         public static bool HasRegistration(this INamedTypeSymbol symbol)
         {

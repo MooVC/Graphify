@@ -2,11 +2,8 @@
 {
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
-    using static Graphify.Semantics.ISymbolExtensions_IsAttribute_Resources;
+    using static Graphify.Semantics.ISymbolExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="ISymbol"/>.
-    /// </summary>
     internal static partial class ISymbolExtensions
     {
         private static readonly SymbolDisplayFormat _fullyQualifiedFormat = new SymbolDisplayFormat(

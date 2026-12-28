@@ -2,7 +2,7 @@ namespace Graphify.Console.Complex.Visitors;
 
 using Light.GuardClauses;
 using Microsoft.Extensions.DependencyInjection;
-using static Graphify.Console.Complex.Visitors.IServiceCollectionExtensions_AddComplexVisitors_Resources;
+using static Graphify.Console.Complex.Visitors.IServiceCollectionExtensions_Resources;
 
 /// <summary>
 /// Provides dependency injection registrations for complex visitors.

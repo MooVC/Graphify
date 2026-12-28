@@ -2,7 +2,7 @@ namespace Graphify.Syntax
 {
     using Light.GuardClauses;
     using MooVC.Syntax;
-    using static Graphify.Syntax.SnippetExtensions_GuardAsync_Resources;
+    using static Graphify.Syntax.SnippetExtensions_Resources;
 
     /// <summary>
     /// Provides extensions for generated snippets.

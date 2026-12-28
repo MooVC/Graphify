@@ -1,6 +1,7 @@
 namespace Graphify.Semantics.IPropertySymbolExtensionsTests
 {
     using Graphify.Model;
+    using static Graphify.Semantics.IPropertySymbolExtensions_Resources;
 
     public sealed class WhenGetTraverseScopeIsCalled
     {
@@ -13,7 +14,7 @@ namespace Graphify.Semantics.IPropertySymbolExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("property");
-            exception.Message.ShouldStartWith(IPropertySymbolExtensions_GetTraverseScope_Resources.GetTraverseScopePropertyRequired);
+            exception.Message.ShouldStartWith(GetTraverseScopePropertyRequired);
         }
     }
 }

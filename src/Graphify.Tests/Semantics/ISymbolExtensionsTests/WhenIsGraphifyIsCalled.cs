@@ -1,5 +1,7 @@
 namespace Graphify.Semantics.ISymbolExtensionsTests
 {
+    using static Graphify.Semantics.ISymbolExtensions_Resources;
+
     public sealed class WhenIsGraphifyIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.Semantics.ISymbolExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("subject");
-            exception.Message.ShouldStartWith(ISymbolExtensions_IsGraphify_Resources.IsGraphifySubjectRequired);
+            exception.Message.ShouldStartWith(IsGraphifySubjectRequired);
         }
     }
 }

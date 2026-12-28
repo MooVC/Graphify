@@ -1,5 +1,7 @@
 namespace Graphify.Syntax.StringExtensionsTests
 {
+    using static Graphify.Syntax.StringExtensions_Resources;
+
     public sealed class WhenToSymbolIsCalled
     {
         [Test]
@@ -14,7 +16,7 @@ namespace Graphify.Syntax.StringExtensionsTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("spelling");
-            exception.Message.ShouldStartWith(StringExtensions_ToSymbol_Resources.ToSymbolSpellingRequired);
+            exception.Message.ShouldStartWith(ToSymbolSpellingRequired);
         }
     }
 }

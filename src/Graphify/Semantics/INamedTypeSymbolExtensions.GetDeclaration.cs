@@ -2,7 +2,7 @@
 {
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
-    using static Graphify.Semantics.INamedTypeSymbolExtensions_GetDeclaration_Resources;
+    using static Graphify.Semantics.INamedTypeSymbolExtensions_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.

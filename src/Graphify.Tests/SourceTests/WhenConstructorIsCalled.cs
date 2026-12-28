@@ -1,6 +1,7 @@
 namespace Graphify.SourceTests
 {
     using MooVC.Syntax;
+    using static Graphify.Source_Resources;
 
     public sealed class WhenConstructorIsCalled
     {
@@ -13,7 +14,7 @@ namespace Graphify.SourceTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("code");
-            exception.Message.ShouldStartWith(Source_Resources.ConstructorCodeRequired);
+            exception.Message.ShouldStartWith(ConstructorCodeRequired);
         }
 
         [Test]
@@ -28,7 +29,7 @@ namespace Graphify.SourceTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("hint");
-            exception.Message.ShouldStartWith(Source_Resources.ConstructorHintRequired);
+            exception.Message.ShouldStartWith(ConstructorHintRequired);
         }
     }
 }

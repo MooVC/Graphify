@@ -6,7 +6,7 @@ namespace Graphify.Syntax
     using System.Text;
     using Graphify.Model;
     using Light.GuardClauses;
-    using static Graphify.Syntax.PropertyCollectionExtensions_ToNavigatorCalls_Resources;
+    using static Graphify.Syntax.PropertyCollectionExtensions_Resources;
 
     /// <summary>
     /// Provides extensions for rendering navigation calls for a collection of properties.

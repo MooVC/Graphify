@@ -5,7 +5,7 @@ namespace Graphify.Syntax
     using MooVC.Syntax;
     using MooVC.Syntax.CSharp;
     using static Graphify.Names;
-    using static Graphify.Syntax.NodeExtensions_ToNavigatorSource_Resources;
+    using static Graphify.Syntax.NodeExtensions_Resources;
 
     /// <summary>
     /// Provides extensions for rendering graph nodes.

@@ -3,7 +3,7 @@
     using System.IO;
     using System.Text;
     using Light.GuardClauses;
-    using static Graphify.StringExtensions_Indent_Resources;
+    using static Graphify.StringExtensions_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="string"/>.

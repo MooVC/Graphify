@@ -5,11 +5,8 @@
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using static Graphify.GraphifyAttributeGenerator;
-    using static Graphify.Semantics.INamedTypeSymbolExtensions_HasGraphify_Resources;
+    using static Graphify.Semantics.INamedTypeSymbolExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         private const byte DefaultDepth = 16;

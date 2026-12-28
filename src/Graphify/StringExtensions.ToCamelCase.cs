@@ -1,8 +1,5 @@
 ﻿namespace Graphify
 {
-    /// <summary>
-    /// Provides extensions relating to <see cref="string"/>.
-    /// </summary>
     internal static partial class StringExtensions
     {
         /// <summary>

@@ -5,7 +5,7 @@
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
-    using static Graphify.Semantics.AttributeDataExtensions_TryGetArgumentText_Resources;
+    using static Graphify.Semantics.AttributeDataExtensions_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="AttributeData"/>.

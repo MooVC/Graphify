@@ -1,5 +1,7 @@
 namespace Graphify.Console.Simple.Visitors.IsAdultTests
 {
+    using static Graphify.Console.Simple.Visitors.IsAdult_Resources;
+
     public sealed class WhenObserveIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.Console.Simple.Visitors.IsAdultTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("instance");
-            exception.Message.ShouldStartWith(IsAdult_Resources.ObserveInstanceRequired);
+            exception.Message.ShouldStartWith(ObserveInstanceRequired);
         }
     }
 }

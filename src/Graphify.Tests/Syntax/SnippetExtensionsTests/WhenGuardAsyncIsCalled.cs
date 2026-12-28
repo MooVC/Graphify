@@ -1,5 +1,7 @@
 namespace Graphify.Syntax.SnippetExtensionsTests
 {
+    using static Graphify.Syntax.SnippetExtensions_Resources;
+
     public sealed class WhenGuardAsyncIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.Syntax.SnippetExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("code");
-            exception.Message.ShouldStartWith(SnippetExtensions_GuardAsync_Resources.GuardAsyncCodeRequired);
+            exception.Message.ShouldStartWith(GuardAsyncCodeRequired);
         }
     }
 }

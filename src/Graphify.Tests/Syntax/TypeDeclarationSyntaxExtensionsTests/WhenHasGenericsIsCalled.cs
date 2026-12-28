@@ -1,5 +1,7 @@
 namespace Graphify.Syntax.TypeDeclarationSyntaxExtensionsTests
 {
+    using static Graphify.Syntax.TypeDeclarationSyntaxExtensions_Resources;
+
     public sealed class WhenHasGenericsIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.Syntax.TypeDeclarationSyntaxExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("syntax");
-            exception.Message.ShouldStartWith(TypeDeclarationSyntaxExtensions_HasGenerics_Resources.HasGenericsSyntaxRequired);
+            exception.Message.ShouldStartWith(HasGenericsSyntaxRequired);
         }
     }
 }

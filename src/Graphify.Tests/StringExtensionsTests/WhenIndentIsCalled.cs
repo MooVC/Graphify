@@ -1,5 +1,7 @@
 namespace Graphify.StringExtensionsTests
 {
+    using static Graphify.StringExtensions_Resources;
+
     public sealed class WhenIndentIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.StringExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("input");
-            exception.Message.ShouldStartWith(StringExtensions_Indent_Resources.IndentInputRequired);
+            exception.Message.ShouldStartWith(IndentInputRequired);
         }
 
         [Test]
@@ -23,7 +25,7 @@ namespace Graphify.StringExtensionsTests
             // Assert
             ArgumentOutOfRangeException exception = act.ShouldThrow<ArgumentOutOfRangeException>();
             exception.ParamName.ShouldBe("skip");
-            exception.Message.ShouldStartWith(StringExtensions_Indent_Resources.IndentSkipNonNegative);
+            exception.Message.ShouldStartWith(IndentSkipNonNegative);
         }
 
         [Test]
@@ -35,7 +37,7 @@ namespace Graphify.StringExtensionsTests
             // Assert
             ArgumentOutOfRangeException exception = act.ShouldThrow<ArgumentOutOfRangeException>();
             exception.ParamName.ShouldBe("times");
-            exception.Message.ShouldStartWith(StringExtensions_Indent_Resources.IndentTimesNonNegative);
+            exception.Message.ShouldStartWith(IndentTimesNonNegative);
         }
 
         [Test]
@@ -47,7 +49,7 @@ namespace Graphify.StringExtensionsTests
             // Assert
             ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
             exception.ParamName.ShouldBe("whitespace");
-            exception.Message.ShouldStartWith(StringExtensions_Indent_Resources.IndentWhitespaceRequired);
+            exception.Message.ShouldStartWith(IndentWhitespaceRequired);
         }
     }
 }

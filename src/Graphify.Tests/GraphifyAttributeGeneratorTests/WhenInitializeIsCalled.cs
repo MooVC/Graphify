@@ -1,5 +1,7 @@
 namespace Graphify.GraphifyAttributeGeneratorTests
 {
+    using static Graphify.GraphifyAttributeGenerator_Resources;
+
     public sealed class WhenInitializeIsCalled
     {
         [Test]
@@ -11,7 +13,7 @@ namespace Graphify.GraphifyAttributeGeneratorTests
             // Assert
             ArgumentException exception = act.ShouldThrow<ArgumentException>();
             exception.ParamName.ShouldBe("context");
-            exception.Message.ShouldStartWith(GraphifyAttributeGenerator_Resources.InitializeContextRequired);
+            exception.Message.ShouldStartWith(InitializeContextRequired);
         }
     }
 }

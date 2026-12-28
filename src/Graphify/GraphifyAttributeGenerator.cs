@@ -51,7 +51,7 @@
             Symbol targets = typeof(AttributeTargets);
             string targetType = targets.ToSnippet(Configuration.Options);
             Symbol modes = (Name: "Modes", Qualifier: "Graphify");
-            Snippet code = Class.Undefined.Named($"{Name}Attribute")
+            var code = Class.Undefined.Named($"{Name}Attribute")
                 .DerivesFrom(typeof(Attribute))
                 .WithExtensibility(Modifiers.Sealed)
                 .IsPartial(false)
@@ -62,7 +62,7 @@
                         (Name: nameof(AttributeUsageAttribute.Inherited), Value: "false"),
                         (Name: nameof(AttributeUsageAttribute.AllowMultiple), Value: "false")))
                 .WithConstructors(constructor => constructor.WithBody(
-                    Snippet.From(Configuration.Options, string.Format(GraphifyAttributeGenerator_Resources.ConstructorBody, DefaultGraphTypeName))))
+                    Snippet.From(Configuration.Options, string.Format(ConstructorBody, DefaultGraphTypeName))))
                 .WithProperties(
                     DeclareProperty("Depth", typeof(byte)),
                     DeclareProperty("GraphName", typeof(string)),
@@ -70,7 +70,7 @@
                     DeclareProperty("PropertyPrefix", typeof(string)))
                 .ToSnippet(Configuration.Options);
 
-            return code.Prepend(Configuration.Options, Snippet.From(GraphifyAttributeGenerator_Resources.Modes), Snippet.Blank)
+            return code.Prepend(Configuration.Options, Snippet.From(ModesDeclaration), Snippet.Blank)
                 .Block(Configuration.Options, "namespace Graphify");
         }
 

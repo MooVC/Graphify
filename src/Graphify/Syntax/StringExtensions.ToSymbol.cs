@@ -1,10 +1,8 @@
 namespace Graphify.Syntax
 {
-    using System;
     using Light.GuardClauses;
     using MooVC.Syntax.CSharp;
     using static Graphify.Syntax.StringExtensions_Resources;
-    using Attribute = System.Attribute;
 
     /// <summary>
     /// Provides extensions for using C# type spellings in generated declarations.
@@ -19,11 +17,6 @@ namespace Graphify.Syntax
         public static Symbol ToSymbol(this string spelling)
         {
             _ = spelling.MustNotBeNullOrWhiteSpace(message: ToSymbolSpellingRequired);
-
-            if (spelling.EndsWith(nameof(Attribute), StringComparison.Ordinal))
-            {
-                spelling += "/**/";
-            }
 
             return (Qualification)(Moniker)spelling;
         }

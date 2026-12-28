@@ -163,10 +163,14 @@ namespace Graphify.TypeGeneratorTests
             GeneratorDriverRunResult result = Generate(source, out Compilation compilation);
             using var stream = new MemoryStream();
             EmitResult emitted = compilation.Emit(stream);
+            string generated = string.Join(Environment.NewLine, result.GeneratedTrees);
 
             // Assert
             result.Diagnostics.ShouldBeEmpty();
             emitted.Success.ShouldBeTrue(string.Join(Environment.NewLine, emitted.Diagnostics));
+            generated.ShouldContain("global::SampleAttribute root");
+            generated.ShouldContain("global::PayloadAttribute value");
+            generated.ShouldNotContain("Attribute/**/");
         }
 
         [Test]

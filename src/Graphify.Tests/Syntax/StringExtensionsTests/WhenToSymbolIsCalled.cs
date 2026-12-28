@@ -5,6 +5,19 @@ namespace Graphify.Syntax.StringExtensionsTests
     public sealed class WhenToSymbolIsCalled
     {
         [Test]
+        [Arguments("SampleAttribute")]
+        [Arguments("global::Example.PayloadAttribute")]
+        [Arguments("global::Example.Container<int>.NestedAttribute")]
+        public void GivenAttributeSuffixedTypeThenItsSpellingIsPreserved(string spelling)
+        {
+            // Act
+            string result = spelling.ToSymbol().ToSnippet(Configuration.Options);
+
+            // Assert
+            result.ShouldBe(spelling);
+        }
+
+        [Test]
         [Arguments((string?)null)]
         [Arguments("")]
         [Arguments("   ")]

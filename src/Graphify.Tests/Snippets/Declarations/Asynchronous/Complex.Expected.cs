@@ -415,7 +415,7 @@ internal static partial class Complex
                         {
                             if (global::System.Object.ReferenceEquals(provider, null))
                             {
-                                throw new global::System.ArgumentNullException("provider");
+                                throw new global::System.ArgumentNullException(nameof(provider), "A service provider is required for navigation.");
                             }
 
                             _provider = provider;
@@ -423,10 +423,14 @@ internal static partial class Complex
 
                         public global::System.Collections.Generic.IAsyncEnumerable<TResult> Navigate<TResult>(global::Graphify.Testing.Asynchronous.Complex root, global::System.Threading.CancellationToken cancellationToken)
                         {
+                            if (global::System.Object.ReferenceEquals(root, null))
+                            {
+                                throw new global::System.ArgumentNullException(nameof(root), "A root object is required for navigation.");
+                            }
+
                             var results = _provider.Empty<TResult>();
 
-                            if (!global::System.Object.ReferenceEquals(root, null)
-                                && _provider.HasVisitors(out global::System.Collections.Generic.IEnumerable<global::Graphify.Testing.Asynchronous.IComplexVisitor<global::Graphify.Testing.Asynchronous.Complex.Graph, TResult>> visitors))
+                            if (_provider.HasVisitors(out global::System.Collections.Generic.IEnumerable<global::Graphify.Testing.Asynchronous.IComplexVisitor<global::Graphify.Testing.Asynchronous.Complex.Graph, TResult>> visitors))
                             {
                                 results = Invoke<global::Graphify.Testing.Asynchronous.Complex.Graph, TResult>(new global::Graphify.Testing.Asynchronous.Complex.Graph(root), visitors, cancellationToken);
                             }
@@ -775,7 +779,7 @@ internal static partial class Complex
                         {
                             if (global::System.Object.ReferenceEquals(services, null))
                             {
-                                throw new global::System.ArgumentNullException("services");
+                                throw new global::System.ArgumentNullException(nameof(services), "A service collection is required to register the navigator.");
                             }
 
                             _ = global::Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton<global::Graphify.Testing.Asynchronous.IComplexNavigator>(

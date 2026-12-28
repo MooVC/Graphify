@@ -256,7 +256,7 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(provider, null))
                             {
-                                throw new global::System.ArgumentNullException("provider");
+                                throw new global::System.ArgumentNullException(nameof(provider), "A service provider is required for navigation.");
                             }
 
                             _provider = provider;
@@ -264,10 +264,14 @@ internal static partial class Simple
 
                         public global::System.Collections.Generic.IEnumerable<TResult> Navigate<TResult>(global::Graphify.Testing.Synchronous.Simple root)
                         {
+                            if (global::System.Object.ReferenceEquals(root, null))
+                            {
+                                throw new global::System.ArgumentNullException(nameof(root), "A root object is required for navigation.");
+                            }
+
                             var results = global::System.Linq.Enumerable.Empty<TResult>();
 
-                            if (!global::System.Object.ReferenceEquals(root, null)
-                                && _provider.HasVisitors(out global::System.Collections.Generic.IEnumerable<global::Graphify.Testing.Synchronous.ISimpleVisitor<global::Graphify.Testing.Synchronous.Simple.Graph, TResult>> visitors))
+                            if (_provider.HasVisitors(out global::System.Collections.Generic.IEnumerable<global::Graphify.Testing.Synchronous.ISimpleVisitor<global::Graphify.Testing.Synchronous.Simple.Graph, TResult>> visitors))
                             {
                                 results = Invoke<global::Graphify.Testing.Synchronous.Simple.Graph, TResult>(new global::Graphify.Testing.Synchronous.Simple.Graph(root), visitors);
                             }
@@ -416,7 +420,7 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(services, null))
                             {
-                                throw new global::System.ArgumentNullException("services");
+                                throw new global::System.ArgumentNullException(nameof(services), "A service collection is required to register the navigator.");
                             }
 
                             _ = global::Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton<global::Graphify.Testing.Synchronous.ISimpleNavigator>(

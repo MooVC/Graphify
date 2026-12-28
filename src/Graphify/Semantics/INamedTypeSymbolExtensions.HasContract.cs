@@ -1,8 +1,10 @@
 ﻿namespace Graphify.Semantics
 {
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using static Graphify.Names;
+    using static Graphify.Semantics.INamedTypeSymbolExtensions_HasContract_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -16,6 +18,8 @@
         /// </summary>
         public static bool HasContract(this INamedTypeSymbol symbol)
         {
+            _ = symbol.MustNotBeNull(message: HasContractSymbolRequired);
+
             string contract = GetNavigatorContractName(symbol.Name);
 
             return symbol.ContainingNamespace

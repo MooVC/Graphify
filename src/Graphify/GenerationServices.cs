@@ -4,6 +4,8 @@ namespace Graphify
     using System.Collections.Generic;
     using Graphify.Model;
     using Graphify.Visitors;
+    using Light.GuardClauses;
+    using static Graphify.GenerationServices_Resources;
 
     /// <summary>
     /// Provides the source generation visitors to the model navigator.
@@ -16,6 +18,8 @@ namespace Graphify
         /// <inheritdoc/>
         public object GetService(Type serviceType)
         {
+            _ = serviceType.MustNotBeNull(message: GetServiceServiceTypeRequired);
+
             _ = _visitors.TryGetValue(serviceType, out object visitors);
             return visitors;
         }

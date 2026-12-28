@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="ToNavigatorSourceElementCallRequired" xml:space="preserve">
+    <value>A template for element navigation calls is required.</value>
+  </data>
+  <data name="ToNavigatorSourceNodeRequired" xml:space="preserve">
+    <value>A graph node is required.</value>
+  </data>
+  <data name="ToNavigatorSourcePropertyCallRequired" xml:space="preserve">
+    <value>A template for property navigation calls is required.</value>
+  </data>
+  <data name="ToNavigatorSourceSubjectRequired" xml:space="preserve">
+    <value>A graph subject is required.</value>
+  </data>
+  <data name="ToNavigatorSourceTemplateRequired" xml:space="preserve">
+    <value>A template for the navigation method is required.</value>
+  </data>
+</root>

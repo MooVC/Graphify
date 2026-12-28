@@ -104,5 +104,14 @@ namespace Graphify.Visitors {
                 return ResourceManager.GetString("GeneratePropertyBody", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   A graph node is required to generate source code.
+        /// </summary>
+        internal static string ObserveInstanceRequired {
+            get {
+                return ResourceManager.GetString("ObserveInstanceRequired", resourceCulture);
+            }
+        }
     }
 }

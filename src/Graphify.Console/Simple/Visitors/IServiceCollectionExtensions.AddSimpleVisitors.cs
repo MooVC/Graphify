@@ -1,6 +1,8 @@
 namespace Graphify.Console.Simple.Visitors;
 
+using Light.GuardClauses;
 using Microsoft.Extensions.DependencyInjection;
+using static Graphify.Console.Simple.Visitors.IServiceCollectionExtensions_AddSimpleVisitors_Resources;
 
 /// <summary>
 /// Provides dependency injection registrations for simple visitors.
@@ -14,6 +16,8 @@ public static partial class IServiceCollectionExtensions
     /// <returns>The updated service collection.</returns>
     public static IServiceCollection AddSimpleVisitors(this IServiceCollection services)
     {
+        _ = services.MustNotBeNull(message: AddSimpleVisitorsServicesRequired);
+
         return services
             .AddSingleton<ISimpleVisitor<Simple.Graph.Age, string>, Age>()
             .AddSingleton<ISimpleVisitor<Simple.Graph.IsAdult, string>, IsAdult>()

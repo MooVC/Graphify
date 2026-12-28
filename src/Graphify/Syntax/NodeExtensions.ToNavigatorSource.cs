@@ -1,9 +1,11 @@
 namespace Graphify.Syntax
 {
     using Graphify.Model;
+    using Light.GuardClauses;
     using MooVC.Syntax;
     using MooVC.Syntax.CSharp;
     using static Graphify.Names;
+    using static Graphify.Syntax.NodeExtensions_ToNavigatorSource_Resources;
 
     /// <summary>
     /// Provides extensions for rendering graph nodes.
@@ -18,6 +20,12 @@ namespace Graphify.Syntax
             string elementCall,
             bool asynchronous)
         {
+            _ = node.MustNotBeNull(message: ToNavigatorSourceNodeRequired);
+            _ = subject.MustNotBeNull(message: ToNavigatorSourceSubjectRequired);
+            _ = template.MustNotBeNullOrWhiteSpace(message: ToNavigatorSourceTemplateRequired);
+            _ = propertyCall.MustNotBeNullOrWhiteSpace(message: ToNavigatorSourcePropertyCallRequired);
+            _ = elementCall.MustNotBeNullOrWhiteSpace(message: ToNavigatorSourceElementCallRequired);
+
             string graph = subject.GraphQualification;
             string hint = string.IsNullOrEmpty(node.ParentPath) ? node.Name : $"{node.ParentPath}.{node.Name}";
             string type = $"{graph}.{hint}";

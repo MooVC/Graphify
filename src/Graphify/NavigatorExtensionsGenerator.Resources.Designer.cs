@@ -77,5 +77,22 @@ namespace Graphify {
                 return ResourceManager.GetString("HasVisitorsBody", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   A valid generator initialization context is required.
+        /// </summary>
+        internal static string InitializeContextRequired {
+            get {
+                return ResourceManager.GetString("InitializeContextRequired", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Gets the ProviderGuard resource.
+        /// </summary>
+        internal static string ProviderGuard {
+            get {
+                return ResourceManager.GetString("ProviderGuard", resourceCulture);
+            }
+        }
     }
 }

@@ -1,7 +1,9 @@
 ﻿namespace Graphify.Semantics
 {
     using Graphify.Model;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+    using static Graphify.Semantics.IPropertySymbolExtensions_ToProperty_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="IPropertySymbol"/>.
@@ -18,6 +20,10 @@
         /// <returns>A <see cref="Property"/> instance representing the specified property symbol.</returns>
         public static Property ToProperty(this IPropertySymbol property, byte depth, byte level, TraverseScope scope)
         {
+            _ = property.MustNotBeNull(message: ToPropertyPropertyRequired);
+            _ = level.MustNotBeGreaterThan(depth, message: ToPropertyLevelExceedsDepth);
+            _ = scope.MustBeValidEnumValue(message: ToPropertyScopeInvalid);
+
             _ = property.Type.IsSequence(property.ContainingType, depth, level, out Element element);
 
             return new Property

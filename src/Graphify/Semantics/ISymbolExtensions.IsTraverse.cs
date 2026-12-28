@@ -1,6 +1,8 @@
 ﻿namespace Graphify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+    using static Graphify.Semantics.ISymbolExtensions_IsTraverse_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ISymbol"/>.
@@ -18,6 +20,8 @@
         /// </returns>
         public static bool IsTraverse(this ISymbol subject)
         {
+            _ = subject.MustNotBeNull(message: IsTraverseSubjectRequired);
+
             return subject.IsAttribute(TraverseAttributeGenerator.Name);
         }
     }

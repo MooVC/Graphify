@@ -3,9 +3,11 @@ namespace Graphify.Visitors
     using System.Collections.Generic;
     using Graphify.Model;
     using Graphify.Syntax;
+    using Light.GuardClauses;
     using MooVC.Syntax;
     using MooVC.Syntax.CSharp;
     using static Graphify.Names;
+    using static Graphify.Visitors.GenerateGraphNodeWhenNodeVisited_Resources;
     using Property = MooVC.Syntax.CSharp.Property;
 
     /// <summary>
@@ -16,6 +18,13 @@ namespace Graphify.Visitors
     {
         /// <inheritdoc/>
         public IEnumerable<Source> Observe(Subject.Graph.Nodes.Node instance)
+        {
+            _ = instance.MustNotBeNull(message: ObserveInstanceRequired);
+
+            return Generate(instance);
+        }
+
+        private static IEnumerable<Source> Generate(Subject.Graph.Nodes.Node instance)
         {
             Node node = instance._Value;
             Subject subject = instance._Root;

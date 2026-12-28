@@ -3,8 +3,10 @@ namespace Graphify.Visitors
     using System.Collections.Generic;
     using Graphify.Model;
     using Graphify.Syntax;
+    using Light.GuardClauses;
     using MooVC.Syntax.CSharp;
     using static Graphify.Names;
+    using static Graphify.Visitors.GenerateAsynchronousVisitorWhenSubjectVisited_Resources;
 
     /// <summary>
     /// Generates the asynchronous visitor for the subject.
@@ -14,6 +16,13 @@ namespace Graphify.Visitors
     {
         /// <inheritdoc/>
         public IEnumerable<Source> Observe(Subject.Graph instance)
+        {
+            _ = instance.MustNotBeNull(message: ObserveInstanceRequired);
+
+            return Generate(instance);
+        }
+
+        private static IEnumerable<Source> Generate(Subject.Graph instance)
         {
             Subject subject = ((IGraph<Subject>)instance).Root;
 

@@ -149,4 +149,13 @@ if (!global::System.Object.ReferenceEquals(second, null))
 return !global::System.Object.ReferenceEquals(visitors, null)
     &amp;&amp; global::System.Linq.Enumerable.Any(visitors);</value>
   </data>
+  <data name="InitializeContextRequired" xml:space="preserve">
+    <value>A valid generator initialization context is required.</value>
+  </data>
+  <data name="ProviderGuard" xml:space="preserve">
+    <value>if (global::System.Object.ReferenceEquals(provider, null))
+{
+    throw new global::System.ArgumentNullException(nameof(provider), "A service provider is required for navigation.");
+}</value>
+  </data>
 </root>

@@ -14,6 +14,18 @@ namespace Graphify.TypeGeneratorTests
         private const int FirstIndex = 0;
 
         [Test]
+        public void GivenDefaultContextThenArgumentExceptionIsThrown()
+        {
+            // Act
+            Action act = () => new TypeGenerator().Initialize(default);
+
+            // Assert
+            ArgumentException exception = act.ShouldThrow<ArgumentException>();
+            exception.ParamName.ShouldBe("context");
+            exception.Message.ShouldStartWith(TypeGenerator_Resources.InitializeContextRequired);
+        }
+
+        [Test]
         [Arguments("\"Graph\"")]
         [Arguments("null")]
         public void GivenDefaultOrNullGraphNameThenExistingSourceIsPreserved(string expression)

@@ -266,7 +266,9 @@ public sealed class WhenSemanticExtensionsAreCalled
         Action act = () => _ = attribute!.TryGetArgumentText(string.Empty, out _);
 
         // Assert
-        _ = act.ShouldThrow<ArgumentNullException>();
+        ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
+        exception.ParamName.ShouldBe(nameof(attribute));
+        exception.Message.ShouldStartWith(AttributeDataExtensions_TryGetArgumentText_Resources.TryGetArgumentTextAttributeRequired);
     }
 
     [Test]

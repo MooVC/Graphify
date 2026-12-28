@@ -1,0 +1,17 @@
+namespace Graphify.Visitors.GenerateGraphRootWhenSubjectVisitedTests
+{
+    public sealed class WhenObserveIsCalled
+    {
+        [Test]
+        public void GivenNullInstanceThenArgumentNullExceptionIsThrown()
+        {
+            // Act
+            Action act = () => _ = new GenerateGraphRootWhenSubjectVisited().Observe(null!);
+
+            // Assert
+            ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
+            exception.ParamName.ShouldBe("instance");
+            exception.Message.ShouldStartWith(GenerateGraphRootWhenSubjectVisited_Resources.ObserveInstanceRequired);
+        }
+    }
+}

@@ -1,6 +1,8 @@
 namespace Graphify.Syntax
 {
+    using Light.GuardClauses;
     using MooVC.Syntax;
+    using static Graphify.Syntax.SnippetExtensions_GuardAsync_Resources;
 
     /// <summary>
     /// Provides extensions for generated snippets.
@@ -16,6 +18,8 @@ namespace Graphify.Syntax
         /// <returns>The code enclosed by the asynchronous framework condition.</returns>
         public static Snippet GuardAsync(this Snippet code)
         {
+            _ = code.MustNotBeNull(message: GuardAsyncCodeRequired);
+
             return code
                 .Prepend(Configuration.Options, AsyncCondition)
                 .Append(Configuration.Options, "#endif");

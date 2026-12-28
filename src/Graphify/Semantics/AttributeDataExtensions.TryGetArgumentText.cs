@@ -1,9 +1,11 @@
 ﻿namespace Graphify.Semantics
 {
     using System;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
+    using static Graphify.Semantics.AttributeDataExtensions_TryGetArgumentText_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="AttributeData"/>.
@@ -19,10 +21,7 @@
         /// <returns><see langword="true"/> when an argument is found; otherwise <see langword="false"/>.</returns>
         public static bool TryGetArgumentText(this AttributeData attribute, string name, out string argumentText)
         {
-            if (attribute is null)
-            {
-                throw new ArgumentNullException(nameof(attribute));
-            }
+            _ = attribute.MustNotBeNull(message: TryGetArgumentTextAttributeRequired);
 
             if (TryGetArgumentTextFromConstructor(attribute, name, out argumentText))
             {

@@ -2,8 +2,10 @@
 {
     using System;
     using Graphify.Model;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using static Graphify.GraphifyAttributeGenerator;
+    using static Graphify.Semantics.INamedTypeSymbolExtensions_HasGraphify_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -17,6 +19,8 @@
         /// </summary>
         public static bool HasGraphify(this INamedTypeSymbol symbol, out byte depth, out Modes mode)
         {
+            _ = symbol.MustNotBeNull(message: HasGraphifySymbolRequired);
+
             depth = DefaultDepth;
             mode = Modes.Asynchronous;
 

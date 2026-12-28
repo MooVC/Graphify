@@ -5,6 +5,7 @@ namespace Graphify
     using System.Threading;
     using Graphify.Model;
     using Graphify.Syntax;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -57,6 +58,8 @@ namespace Graphify
         /// <inheritdoc/>
         public void Initialize(IncrementalGeneratorInitializationContext context)
         {
+            _ = context.MustNotBeDefault(message: InitializeContextRequired);
+
             IncrementalValuesProvider<TypeDeclarationSyntax> classes = context
                 .SyntaxProvider
                 .CreateSyntaxProvider(predicate: IsMatch, transform: Transform);

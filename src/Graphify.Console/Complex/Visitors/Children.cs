@@ -1,7 +1,8 @@
 namespace Graphify.Console.Complex.Visitors;
 
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
+using Light.GuardClauses;
+using static Graphify.Console.Complex.Visitors.Children_Resources;
 
 /// <summary>
 /// Provides a visitor implementation for processing instances of Complex.Graph.Children and producing string results.
@@ -15,7 +16,14 @@ internal sealed class Children
     /// <param name="instance">The graph children instance to observe.</param>
     /// <param name="cancellationToken">A cancellation token that can be used to cancel the asynchronous observation operation.</param>
     /// <returns>An asynchronous sequence of strings representing observed values from the specified instance.</returns>
-    public async IAsyncEnumerable<string> Observe(Complex.Graph.Children instance, [EnumeratorCancellation] CancellationToken cancellationToken)
+    public IAsyncEnumerable<string> Observe(Complex.Graph.Children instance, CancellationToken cancellationToken)
+    {
+        _ = instance.MustNotBeNull(message: ObserveInstanceRequired);
+
+        return ObserveAsync(instance);
+    }
+
+    private static async IAsyncEnumerable<string> ObserveAsync(Complex.Graph.Children instance)
     {
         yield return $"Complex.Graph.Children: {instance.Value.Length}";
     }

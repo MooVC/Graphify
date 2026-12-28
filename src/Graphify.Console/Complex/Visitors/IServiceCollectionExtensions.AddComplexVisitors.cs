@@ -1,6 +1,8 @@
 namespace Graphify.Console.Complex.Visitors;
 
+using Light.GuardClauses;
 using Microsoft.Extensions.DependencyInjection;
+using static Graphify.Console.Complex.Visitors.IServiceCollectionExtensions_AddComplexVisitors_Resources;
 
 /// <summary>
 /// Provides dependency injection registrations for complex visitors.
@@ -14,6 +16,8 @@ public static partial class IServiceCollectionExtensions
     /// <returns>The updated service collection.</returns>
     public static IServiceCollection AddComplexVisitors(this IServiceCollection services)
     {
+        _ = services.MustNotBeNull(message: AddComplexVisitorsServicesRequired);
+
         return services
             .AddSingleton<IComplexVisitor<Complex.Graph.Age, string>, Age>()
             .AddSingleton<IComplexVisitor<Complex.Graph.Children, string>, Children>()

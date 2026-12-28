@@ -1,7 +1,9 @@
 namespace Graphify.Syntax
 {
     using System;
+    using Light.GuardClauses;
     using MooVC.Syntax.CSharp;
+    using static Graphify.Syntax.StringExtensions_ToSymbol_Resources;
     using Attribute = System.Attribute;
 
     /// <summary>
@@ -16,6 +18,8 @@ namespace Graphify.Syntax
         /// <returns>A symbol that preserves the supplied type spelling when rendered.</returns>
         public static Symbol ToSymbol(this string spelling)
         {
+            _ = spelling.MustNotBeNullOrWhiteSpace(message: ToSymbolSpellingRequired);
+
             if (spelling.EndsWith(nameof(Attribute), StringComparison.Ordinal))
             {
                 spelling += "/**/";

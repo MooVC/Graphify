@@ -1,8 +1,10 @@
 ﻿namespace Graphify.Model
 {
     using System.Collections.Immutable;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Valuify;
+    using static Graphify.Model.Subject_Resources;
     using static Graphify.Names;
 
     /// <summary>
@@ -175,6 +177,8 @@
 
         public string Qualify(string name)
         {
+            _ = name.MustNotBeNullOrWhiteSpace(message: QualifyNameRequired);
+
             return IsGlobal ? $"global::{name}" : $"global::{Namespace}.{name}";
         }
     }

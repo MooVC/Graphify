@@ -1,6 +1,8 @@
 namespace Graphify.Syntax
 {
+    using Light.GuardClauses;
     using MooVC.Syntax.CSharp;
+    using static Graphify.Syntax.SymbolExtensions_ToGraphConstraint_Resources;
 
     internal static partial class SymbolExtensions
     {
@@ -11,6 +13,8 @@ namespace Graphify.Syntax
         /// <returns>A constraint requiring <c>class</c> and <c>IGraph&lt;TSubject&gt;</c>.</returns>
         public static Constraint ToGraphConstraint(this Symbol subject)
         {
+            _ = subject.MustNotBeNull(message: ToGraphConstraintSubjectRequired);
+
             return Constraint.Unspecified.WithNature(Natures.Class)
                 .WithInterfaces(Implementation.Unspecified
                     .Named((Name: "IGraph", Qualifier: "Graphify"))

@@ -2,6 +2,7 @@ namespace Graphify.Syntax
 {
     using System;
     using Graphify.Model;
+    using Light.GuardClauses;
     using MooVC.Syntax;
     using MooVC.Syntax.CSharp;
     using static Graphify.Names;
@@ -14,6 +15,11 @@ namespace Graphify.Syntax
     {
         public static Source ToNavigatorSource(this Subject subject, string navigateBody, string invokeBody, string propertyCall, bool asynchronous)
         {
+            _ = subject.MustNotBeNull(message: ToNavigatorSourceSubjectRequired);
+            _ = navigateBody.MustNotBeNullOrWhiteSpace(message: ToNavigatorSourceNavigateBodyRequired);
+            _ = invokeBody.MustNotBeNullOrWhiteSpace(message: ToNavigatorSourceInvokeBodyRequired);
+            _ = propertyCall.MustNotBeNullOrWhiteSpace(message: ToNavigatorSourcePropertyCallRequired);
+
             string name = GetNavigatorName(subject.Name);
             string visitor = subject.Qualify($"{InterfaceNamePrefix}{subject.Name}{VisitorTypeSuffix}");
             var root = subject.Type.ToSymbol();

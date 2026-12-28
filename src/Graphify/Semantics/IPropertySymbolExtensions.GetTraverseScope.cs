@@ -2,7 +2,9 @@
 {
     using System;
     using Graphify.Model;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+    using static Graphify.Semantics.IPropertySymbolExtensions_GetTraverseScope_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="IPropertySymbol"/>.
@@ -22,6 +24,8 @@
         /// </returns>
         public static TraverseScope GetTraverseScope(this IPropertySymbol property)
         {
+            _ = property.MustNotBeNull(message: GetTraverseScopePropertyRequired);
+
             AttributeData attribute = property.GetAttribute(TraverseAttributeGenerator.Name);
 
             if (attribute is null)

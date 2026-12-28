@@ -1,6 +1,8 @@
 ﻿namespace Graphify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+    using static Graphify.Semantics.INamedTypeSymbolExtensions_HasSupportedAccessibility_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -18,6 +20,8 @@
         /// </returns>
         public static bool HasSupportedAccessibility(this INamedTypeSymbol subject)
         {
+            _ = subject.MustNotBeNull(message: HasSupportedAccessibilitySubjectRequired);
+
             return subject.DeclaredAccessibility == Accessibility.Public
                 || subject.DeclaredAccessibility == Accessibility.Internal;
         }

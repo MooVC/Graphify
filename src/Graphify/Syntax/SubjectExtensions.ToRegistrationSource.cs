@@ -1,6 +1,7 @@
 namespace Graphify.Syntax
 {
     using Graphify.Model;
+    using Light.GuardClauses;
     using MooVC.Syntax;
     using MooVC.Syntax.CSharp;
     using static Graphify.Names;
@@ -13,6 +14,8 @@ namespace Graphify.Syntax
     {
         public static Source ToRegistrationSource(this Subject subject, bool asynchronous)
         {
+            _ = subject.MustNotBeNull(message: ToRegistrationSourceSubjectRequired);
+
             string name = GetNavigatorName(subject.Name);
             string contract = subject.Qualify(GetNavigatorContractName(subject.Name));
             string method = string.Concat(RegistrationMethodPrefix, name);

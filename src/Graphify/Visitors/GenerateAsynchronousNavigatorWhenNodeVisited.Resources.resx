@@ -158,4 +158,7 @@ return results;</value>
   <data name="GenerateConcatenationsForPropertyElement" xml:space="preserve">
     <value>results = _provider.Concat(results, Navigate{0}&lt;TResult&gt;({1}root, value, cancellationToken), cancellationToken);</value>
   </data>
+  <data name="ObserveInstanceRequired" xml:space="preserve">
+    <value>A graph node is required to generate source code.</value>
+  </data>
 </root>

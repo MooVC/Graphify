@@ -114,5 +114,14 @@ namespace Graphify {
                 return ResourceManager.GetString("WrapContent", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   A valid generator initialization context is required.
+        /// </summary>
+        internal static string InitializeContextRequired {
+            get {
+                return ResourceManager.GetString("InitializeContextRequired", resourceCulture);
+            }
+        }
     }
 }

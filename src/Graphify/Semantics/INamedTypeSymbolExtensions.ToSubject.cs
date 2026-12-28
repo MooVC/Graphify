@@ -2,8 +2,10 @@
 {
     using System.Collections.Immutable;
     using Graphify.Model;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using static Graphify.Names;
+    using static Graphify.Semantics.INamedTypeSymbolExtensions_ToSubject_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -39,6 +41,11 @@
         /// </remarks>
         public static Subject ToSubject(this INamedTypeSymbol subject, byte depth, Modes mode, in ImmutableArray<Nesting> nesting, bool hasRegistration, string propertyPrefix = default, string graphName = default)
         {
+            _ = subject.MustNotBeNull(message: ToSubjectSubjectRequired);
+            _ = mode.MustBeValidEnumValue(message: ToSubjectModeInvalid);
+            _ = nesting.MustNotBeDefault(message: ToSubjectNestingInitialized);
+            _ = nesting.MustNotContainNull(message: ToSubjectNestingWithoutNulls);
+
             string @namespace = subject.ContainingNamespace.IsGlobalNamespace
                ? string.Empty
                : subject.ContainingNamespace.ToDisplayString();

@@ -1,9 +1,11 @@
 namespace Graphify
 {
     using System.Text;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.Text;
     using MooVC.Syntax.CSharp;
+    using static Graphify.GraphContractGenerator_Resources;
     using static Graphify.Names;
 
     /// <summary>
@@ -28,6 +30,8 @@ namespace Graphify
         /// <inheritdoc/>
         public void Initialize(IncrementalGeneratorInitializationContext context)
         {
+            _ = context.MustNotBeDefault(message: InitializeContextRequired);
+
             context.RegisterSourceOutput(context.CompilationProvider, Generate);
         }
 

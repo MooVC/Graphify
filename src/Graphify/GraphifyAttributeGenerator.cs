@@ -2,10 +2,12 @@
 {
     using System;
     using System.Text;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.Text;
     using MooVC.Syntax;
     using MooVC.Syntax.CSharp;
+    using static Graphify.GraphifyAttributeGenerator_Resources;
     using static Graphify.Names;
     using Attribute = System.Attribute;
 
@@ -39,6 +41,8 @@
         /// <inheritdoc/>
         public void Initialize(IncrementalGeneratorInitializationContext context)
         {
+            _ = context.MustNotBeDefault(message: InitializeContextRequired);
+
             context.RegisterSourceOutput(context.CompilationProvider, Generate);
         }
 

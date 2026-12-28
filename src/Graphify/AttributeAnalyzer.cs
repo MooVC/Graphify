@@ -1,10 +1,12 @@
 ﻿namespace Graphify
 {
     using System.Resources;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
     using Microsoft.CodeAnalysis.Diagnostics;
+    using static Graphify.AttributeAnalyzer_Resources;
 
     /// <summary>
     /// Serves as a base for analyzers.
@@ -20,6 +22,8 @@
         /// <inheritdoc/>
         public sealed override void Initialize(AnalysisContext context)
         {
+            _ = context.MustNotBeNull(message: InitializeContextRequired);
+
             context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
             context.EnableConcurrentExecution();
             context.RegisterSyntaxNodeAction(AnalyzeNode, SyntaxKind.Attribute);

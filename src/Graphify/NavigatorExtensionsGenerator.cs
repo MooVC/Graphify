@@ -4,6 +4,7 @@
     using System.Runtime.CompilerServices;
     using System.Text;
     using Graphify.Syntax;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.Text;
     using MooVC.Syntax;
@@ -37,6 +38,8 @@
         /// <inheritdoc/>
         public void Initialize(IncrementalGeneratorInitializationContext context)
         {
+            _ = context.MustNotBeDefault(message: InitializeContextRequired);
+
             context.RegisterSourceOutput(context.CompilationProvider, Generate);
         }
 
@@ -72,7 +75,7 @@
             return Method.Undefined.Named(((Declaration)name).WithArguments(Generic.Undefined.Named(argument)))
                 .WithExtensibility(Modifiers.Static)
                 .Accepts(parameter => parameter.Named("Provider").OfType(typeof(IServiceProvider)).WithModifier(Parameter.Modes.This))
-                .WithBody(Snippet.From(Configuration.Options, body));
+                .WithBody(Snippet.From(Configuration.Options, ProviderGuard, string.Empty, body));
         }
 
         private static void Generate(SourceProductionContext context, Compilation compilation)

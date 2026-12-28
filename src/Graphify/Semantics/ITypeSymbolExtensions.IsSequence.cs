@@ -2,7 +2,9 @@
 {
     using System.Linq;
     using Graphify.Model;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+    using static Graphify.Semantics.ITypeSymbolExtensions_IsSequence_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ITypeSymbol"/>.
@@ -22,6 +24,10 @@
         /// <returns><see langword="true"/> if the <paramref name="type"/> represents a sequence, otherwise <see langword="false"/>.</returns>
         public static bool IsSequence(this ITypeSymbol type, ITypeSymbol container, byte depth, byte level, out Element element)
         {
+            _ = type.MustNotBeNull(message: IsSequenceTypeRequired);
+            _ = container.MustNotBeNull(message: IsSequenceContainerRequired);
+            _ = level.MustNotBeGreaterThan(depth, message: IsSequenceLevelExceedsDepth);
+
             bool IsEnumerable(INamedTypeSymbol @interface)
             {
                 return @interface.OriginalDefinition.SpecialType == SpecialType.System_Collections_Generic_IEnumerable_T

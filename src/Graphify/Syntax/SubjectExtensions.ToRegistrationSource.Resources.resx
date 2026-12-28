@@ -120,12 +120,15 @@
   <data name="GenerateBody" xml:space="preserve">
     <value>if (global::System.Object.ReferenceEquals(services, null))
 {{
-    throw new global::System.ArgumentNullException("services");
+    throw new global::System.ArgumentNullException(nameof(services), "A service collection is required to register the navigator.");
 }}
 
 _ = global::Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton&lt;{0}&gt;(
     services, (global::System.IServiceProvider provider) =&gt; ({0})provider.GetService(typeof({1})));
 
 return global::Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton&lt;{1}&gt;(services);</value>
+  </data>
+  <data name="ToRegistrationSourceSubjectRequired" xml:space="preserve">
+    <value>A graph subject is required.</value>
   </data>
 </root>

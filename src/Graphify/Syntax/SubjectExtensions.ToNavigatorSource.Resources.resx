@@ -120,9 +120,21 @@
   <data name="GenerateConstructorBody" xml:space="preserve">
     <value>if (global::System.Object.ReferenceEquals(provider, null))
 {
-    throw new global::System.ArgumentNullException("provider");
+    throw new global::System.ArgumentNullException(nameof(provider), "A service provider is required for navigation.");
 }
 
 _provider = provider;</value>
+  </data>
+  <data name="ToNavigatorSourceInvokeBodyRequired" xml:space="preserve">
+    <value>A template for visitor invocation is required.</value>
+  </data>
+  <data name="ToNavigatorSourceNavigateBodyRequired" xml:space="preserve">
+    <value>A template for the navigation method is required.</value>
+  </data>
+  <data name="ToNavigatorSourcePropertyCallRequired" xml:space="preserve">
+    <value>A template for property navigation calls is required.</value>
+  </data>
+  <data name="ToNavigatorSourceSubjectRequired" xml:space="preserve">
+    <value>A graph subject is required.</value>
   </data>
 </root>

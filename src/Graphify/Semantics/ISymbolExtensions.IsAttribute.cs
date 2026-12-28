@@ -1,6 +1,8 @@
 ﻿namespace Graphify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+    using static Graphify.Semantics.ISymbolExtensions_IsAttribute_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ISymbol"/>.
@@ -29,6 +31,9 @@
         /// </returns>
         public static bool IsAttribute(this ISymbol subject, string name)
         {
+            _ = subject.MustNotBeNull(message: IsAttributeSubjectRequired);
+            _ = name.MustNotBeNullOrWhiteSpace(message: IsAttributeNameRequired);
+
             string qualifiedName = $"{name}Attribute";
             string fullyQualifiedName = $"Graphify.{qualifiedName}";
             string globalQualifiedName = $"global::{fullyQualifiedName}";
@@ -45,8 +50,7 @@
                 return qualification == qualifiedName || qualification == fullyQualifiedName || qualification == globalQualifiedName;
             }
 
-            return subject is object
-                && (IsQualified() || IsGlobal() || subject.Name == name);
+            return IsQualified() || IsGlobal() || subject.Name == name;
         }
     }
 }

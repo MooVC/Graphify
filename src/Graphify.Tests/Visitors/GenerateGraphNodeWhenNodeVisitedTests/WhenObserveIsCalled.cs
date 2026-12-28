@@ -7,6 +7,18 @@ using Microsoft.CodeAnalysis;
 public sealed class WhenObserveIsCalled
 {
     [Test]
+    public void GivenNullInstanceThenArgumentNullExceptionIsThrown()
+    {
+        // Act
+        Action act = () => _ = new GenerateGraphNodeWhenNodeVisited().Observe(null!);
+
+        // Assert
+        ArgumentNullException exception = act.ShouldThrow<ArgumentNullException>();
+        exception.ParamName.ShouldBe("instance");
+        exception.Message.ShouldStartWith(GenerateGraphNodeWhenNodeVisited_Resources.ObserveInstanceRequired);
+    }
+
+    [Test]
     [Arguments((string?)null)]
     [Arguments("_")]
     [Arguments("Graph")]

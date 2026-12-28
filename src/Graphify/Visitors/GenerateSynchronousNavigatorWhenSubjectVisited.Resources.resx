@@ -118,10 +118,14 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="GenerateNavigateBody" xml:space="preserve">
-    <value>var results = global::System.Linq.Enumerable.Empty&lt;TResult&gt;();
+    <value>if (global::System.Object.ReferenceEquals(root, null))
+{{
+    throw new global::System.ArgumentNullException(nameof(root), "A root object is required for navigation.");
+}}
 
-if (!global::System.Object.ReferenceEquals(root, null)
-    &amp;&amp; _provider.HasVisitors(out global::System.Collections.Generic.IEnumerable&lt;{2}&lt;{1}, TResult&gt;&gt; visitors))
+var results = global::System.Linq.Enumerable.Empty&lt;TResult&gt;();
+
+if (_provider.HasVisitors(out global::System.Collections.Generic.IEnumerable&lt;{2}&lt;{1}, TResult&gt;&gt; visitors))
 {{
     results = Invoke&lt;{1}, TResult&gt;(new {1}(root), visitors);
 }}{0}
@@ -139,5 +143,8 @@ foreach ({0}&lt;TInstance, TResult&gt; visitor in visitors)
 }}
 
 return results;</value>
+  </data>
+  <data name="ObserveInstanceRequired" xml:space="preserve">
+    <value>A subject graph is required to generate source code.</value>
   </data>
 </root>

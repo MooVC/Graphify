@@ -1,6 +1,8 @@
 ﻿namespace Graphify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+    using static Graphify.Semantics.IPropertySymbolExtensions_GetDeclaration_Resources;
 
     internal static partial class IPropertySymbolExtensions
     {
@@ -15,6 +17,8 @@
         /// </returns>
         public static string GetDeclaration(this IPropertySymbol property)
         {
+            _ = property.MustNotBeNull(message: GetDeclarationPropertyRequired);
+
             return property.DeclaredAccessibility == Accessibility.Internal || property.ContainingType.IsEffectivelyInternal() || property.Type.IsEffectivelyInternal()
                 ? "internal"
                 : "public";

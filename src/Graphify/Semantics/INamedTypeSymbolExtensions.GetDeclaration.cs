@@ -1,6 +1,8 @@
 ﻿namespace Graphify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+    using static Graphify.Semantics.INamedTypeSymbolExtensions_GetDeclaration_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -18,6 +20,8 @@
         /// </returns>
         public static string GetDeclaration(this INamedTypeSymbol subject)
         {
+            _ = subject.MustNotBeNull(message: GetDeclarationSubjectRequired);
+
             string prefix = subject.IdentifyPrefix();
             string type = subject.IdentifyType();
 

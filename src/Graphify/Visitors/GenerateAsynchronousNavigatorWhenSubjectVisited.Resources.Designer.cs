@@ -86,5 +86,14 @@ namespace Graphify.Visitors {
                 return ResourceManager.GetString("GenerateNavigateBody", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   A subject graph is required to generate source code.
+        /// </summary>
+        internal static string ObserveInstanceRequired {
+            get {
+                return ResourceManager.GetString("ObserveInstanceRequired", resourceCulture);
+            }
+        }
     }
 }

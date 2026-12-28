@@ -1,6 +1,8 @@
 ﻿namespace Graphify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+    using static Graphify.Semantics.ISymbolExtensions_HasAttribute_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ISymbol"/>.
@@ -15,6 +17,9 @@
         /// <returns>True if the attribute is present on the <paramref name="symbol"/>, otherwise False.</returns>
         public static bool HasAttribute(this ISymbol symbol, string name)
         {
+            _ = symbol.MustNotBeNull(message: HasAttributeSymbolRequired);
+            _ = name.MustNotBeNullOrWhiteSpace(message: HasAttributeNameRequired);
+
             return symbol.GetAttribute(name) is object;
         }
     }

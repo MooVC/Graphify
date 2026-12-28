@@ -2,7 +2,9 @@
 {
     using System.Collections.Immutable;
     using Graphify.Model;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+    using static Graphify.Semantics.ITypeSymbolExtensions_ToElement_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ITypeSymbol"/>.
@@ -21,6 +23,10 @@
         /// </returns>
         public static Element ToElement(this ITypeSymbol type, ITypeSymbol container, byte depth, byte level)
         {
+            _ = type.MustNotBeNull(message: ToElementTypeRequired);
+            _ = container.MustNotBeNull(message: ToElementContainerRequired);
+            _ = level.MustNotBeGreaterThan(depth, message: ToElementLevelExceedsDepth);
+
             ImmutableArray<Property> properties = type.Equals(container, SymbolEqualityComparer.Default)
                 ? ImmutableArray<Property>.Empty
                 : type.GetProperties(depth, level);

@@ -1,8 +1,10 @@
 ﻿namespace Graphify.Syntax
 {
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.Diagnostics;
+    using static Graphify.Syntax.SyntaxNodeExtensions_GetParent_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="SyntaxNode"/>.
@@ -53,6 +55,9 @@
         public static ISymbol GetParent<TParent>(this SyntaxNode syntax, SyntaxNodeAnalysisContext context, out TParent parent)
             where TParent : SyntaxNode
         {
+            _ = syntax.MustNotBeNull(message: GetParentSyntaxRequired);
+            _ = context.MustNotBeDefault(message: GetParentContextInitialized);
+
             parent = syntax
                 .Ancestors()
                 .OfType<TParent>()

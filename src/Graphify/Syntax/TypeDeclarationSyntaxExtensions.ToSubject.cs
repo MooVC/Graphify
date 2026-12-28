@@ -6,9 +6,11 @@
     using System.Threading;
     using Graphify.Model;
     using Graphify.Semantics;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
     using static Graphify.Names;
+    using static Graphify.Syntax.TypeDeclarationSyntaxExtensions_ToSubject_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="TypeDeclarationSyntax"/>.
@@ -39,9 +41,12 @@
         /// </returns>
         public static Subject ToSubject(this TypeDeclarationSyntax syntax, Compilation compilation, CancellationToken cancellationToken)
         {
+            _ = syntax.MustNotBeNull(message: ToSubjectSyntaxRequired);
+            _ = compilation.MustNotBeNull(message: ToSubjectCompilationRequired);
+
             var nesting = new Stack<Nesting>();
 
-            if (syntax is null || !syntax.IsPartial() || syntax.HasGenerics())
+            if (!syntax.IsPartial() || syntax.HasGenerics())
             {
                 return default;
             }

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="ToNavigatorCallsArgumentsRequired" xml:space="preserve">
+    <value>The navigation argument list cannot be null.</value>
+  </data>
+  <data name="ToNavigatorCallsElementCallRequired" xml:space="preserve">
+    <value>A template for element navigation calls is required.</value>
+  </data>
+  <data name="ToNavigatorCallsMethodRequired" xml:space="preserve">
+    <value>The navigation method prefix cannot be null.</value>
+  </data>
+  <data name="ToNavigatorCallsPropertiesInitialized" xml:space="preserve">
+    <value>The property collection must be initialized.</value>
+  </data>
+  <data name="ToNavigatorCallsPropertyCallRequired" xml:space="preserve">
+    <value>A template for property navigation calls is required.</value>
+  </data>
+  <data name="ToNavigatorCallsPropertiesWithoutNulls" xml:space="preserve">
+    <value>The property collection cannot contain null entries.</value>
+  </data>
+</root>

@@ -16,7 +16,7 @@ public sealed class WhenNavigateIsCalled
     private const int RootPropertyValue = 30;
     private const int SecondAge = 20;
 
-    private delegate Task<int[]> Navigation(bool emptyVisitors, bool elementVisitors, bool propertyVisitors, bool rootVisitor = false);
+    private delegate Task<int[]> Navigation(bool emptyVisitors, bool elementVisitors, bool propertyVisitors, bool rootVisitor = false, bool nullRoot = false);
 
     [Test]
     [Arguments(false, "N")]
@@ -74,6 +74,23 @@ public sealed class WhenNavigateIsCalled
 
         // Assert
         results.ShouldBe(expected);
+    }
+
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task GivenNullRootThenArgumentNullExceptionIsThrown(bool asynchronous)
+    {
+        // Arrange
+        Navigation navigate = CreateNavigation(asynchronous);
+
+        // Act
+        Func<Task> act = () => navigate(false, false, false, nullRoot: true);
+
+        // Assert
+        ArgumentNullException exception = await act.ShouldThrowAsync<ArgumentNullException>();
+        exception.ParamName.ShouldBe("root");
+        exception.Message.ShouldStartWith("A root object is required for navigation.");
     }
 
     [Test]
@@ -253,9 +270,9 @@ public sealed class WhenNavigateIsCalled
 
                 public static class Probe
                 {
-                    public static async Task<int[]> Navigate(bool emptyVisitors, bool elementVisitors, bool propertyVisitors, bool rootVisitor)
+                    public static async Task<int[]> Navigate(bool emptyVisitors, bool elementVisitors, bool propertyVisitors, bool rootVisitor, bool nullRoot)
                     {
-                        var root = new Sample
+                        var root = nullRoot ? null : new Sample
                         {
             #if DESCENDANTS
                             Children = new Child[] { new Child { Age = {{FirstAge}} }, new Child { Age = {{SecondAge}} } },

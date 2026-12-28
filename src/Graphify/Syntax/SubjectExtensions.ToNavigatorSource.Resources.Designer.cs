@@ -68,5 +68,41 @@ namespace Graphify.Syntax {
                 return ResourceManager.GetString("GenerateConstructorBody", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   A template for visitor invocation is required.
+        /// </summary>
+        internal static string ToNavigatorSourceInvokeBodyRequired {
+            get {
+                return ResourceManager.GetString("ToNavigatorSourceInvokeBodyRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   A template for the navigation method is required.
+        /// </summary>
+        internal static string ToNavigatorSourceNavigateBodyRequired {
+            get {
+                return ResourceManager.GetString("ToNavigatorSourceNavigateBodyRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   A template for property navigation calls is required.
+        /// </summary>
+        internal static string ToNavigatorSourcePropertyCallRequired {
+            get {
+                return ResourceManager.GetString("ToNavigatorSourcePropertyCallRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   A graph subject is required.
+        /// </summary>
+        internal static string ToNavigatorSourceSubjectRequired {
+            get {
+                return ResourceManager.GetString("ToNavigatorSourceSubjectRequired", resourceCulture);
+            }
+        }
     }
 }

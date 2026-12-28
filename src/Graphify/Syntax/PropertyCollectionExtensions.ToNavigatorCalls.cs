@@ -5,6 +5,8 @@ namespace Graphify.Syntax
     using System.Linq;
     using System.Text;
     using Graphify.Model;
+    using Light.GuardClauses;
+    using static Graphify.Syntax.PropertyCollectionExtensions_ToNavigatorCalls_Resources;
 
     /// <summary>
     /// Provides extensions for rendering navigation calls for a collection of properties.
@@ -19,6 +21,17 @@ namespace Graphify.Syntax
             Element element = null,
             string elementCall = null)
         {
+            _ = properties.MustNotBeDefault(message: ToNavigatorCallsPropertiesInitialized);
+            _ = properties.MustNotContainNull(message: ToNavigatorCallsPropertiesWithoutNulls);
+            _ = method.MustNotBeNull(message: ToNavigatorCallsMethodRequired);
+            _ = arguments.MustNotBeNull(message: ToNavigatorCallsArgumentsRequired);
+            _ = propertyCall.MustNotBeNullOrWhiteSpace(message: ToNavigatorCallsPropertyCallRequired);
+
+            if (element is object)
+            {
+                _ = elementCall.MustNotBeNullOrWhiteSpace(message: ToNavigatorCallsElementCallRequired);
+            }
+
             if (properties.IsEmpty && element is null)
             {
                 return string.Empty;

@@ -1,8 +1,10 @@
 namespace Graphify.Syntax
 {
     using Graphify.Model;
+    using Light.GuardClauses;
     using MooVC.Syntax.CSharp;
     using static Graphify.Names;
+    using static Graphify.Syntax.SubjectExtensions_ToObserverType_Resources;
 
     internal static partial class SubjectExtensions
     {
@@ -15,6 +17,10 @@ namespace Graphify.Syntax
         /// <returns>The qualified visitor interface with both type arguments.</returns>
         public static Symbol ToObserverType(this Subject subject, Symbol instance, Symbol result)
         {
+            _ = subject.MustNotBeNull(message: ToObserverTypeSubjectRequired);
+            _ = instance.MustNotBeNull(message: ToObserverTypeInstanceRequired);
+            _ = result.MustNotBeNull(message: ToObserverTypeResultRequired);
+
             string name = $"{InterfaceNamePrefix}{subject.Name}{VisitorTypeSuffix}";
 
             return subject.Qualify(name).ToSymbol().WithArguments(instance, result);

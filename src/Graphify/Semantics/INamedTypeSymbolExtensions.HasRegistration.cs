@@ -2,8 +2,10 @@
 {
     using System.Collections.Immutable;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using static Graphify.Names;
+    using static Graphify.Semantics.INamedTypeSymbolExtensions_HasRegistration_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -25,6 +27,8 @@
         /// </remarks>
         public static bool HasRegistration(this INamedTypeSymbol symbol)
         {
+            _ = symbol.MustNotBeNull(message: HasRegistrationSymbolRequired);
+
             string registrationName = string.Concat(RegistrationMethodPrefix, GetNavigatorName(symbol.Name));
             ImmutableArray<INamedTypeSymbol> types = symbol.ContainingNamespace.GetTypeMembers(RegistrationClassName);
 

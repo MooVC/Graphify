@@ -1,0 +1,10 @@
+<Project>
+  <!-- Generate strongly typed accessors for resources without a checked-in designer. -->
+  <ItemGroup>
+    <EmbeddedResource Update="**/*.Resources.resx">
+      <StronglyTypedLanguage Condition="'%(Generator)' == ''">C#</StronglyTypedLanguage>
+      <StronglyTypedClassName Condition="'%(Generator)' == ''">%(Filename)</StronglyTypedClassName>
+      <StronglyTypedNamespace Condition="'%(Generator)' == ''">$([System.String]::Copy('$(RootNamespace).%(RelativeDir)').Replace('\', '.').Replace('/', '.').TrimEnd('.'))</StronglyTypedNamespace>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

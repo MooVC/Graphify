@@ -1,7 +1,9 @@
 namespace Graphify.Syntax
 {
     using System.Collections.Generic;
+    using Light.GuardClauses;
     using MooVC.Syntax.CSharp;
+    using static Graphify.Syntax.SymbolExtensions_ToSequence_Resources;
 
     internal static partial class SymbolExtensions
     {
@@ -13,6 +15,8 @@ namespace Graphify.Syntax
         /// <returns>The sequence interface with <paramref name="element"/> as its type argument.</returns>
         public static Symbol ToSequence(this Symbol element, bool asynchronous = false)
         {
+            _ = element.MustNotBeNull(message: ToSequenceElementRequired);
+
             Symbol sequence = asynchronous ? typeof(IAsyncEnumerable<>) : typeof(IEnumerable<>);
 
             return sequence.WithArguments(element);

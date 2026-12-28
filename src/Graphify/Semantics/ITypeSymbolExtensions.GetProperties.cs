@@ -4,7 +4,9 @@
     using System.Collections.Immutable;
     using System.Linq;
     using Graphify.Model;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+    using static Graphify.Semantics.ITypeSymbolExtensions_GetProperties_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ITypeSymbol"/>.
@@ -30,6 +32,9 @@
 
         public static ImmutableArray<Property> GetProperties(this ITypeSymbol type, byte depth, byte level)
         {
+            _ = type.MustNotBeNull(message: GetPropertiesTypeRequired);
+            _ = level.MustNotBeGreaterThan(depth, message: GetPropertiesLevelExceedsDepth);
+
             if (level++ == depth)
             {
                 return ImmutableArray<Property>.Empty;

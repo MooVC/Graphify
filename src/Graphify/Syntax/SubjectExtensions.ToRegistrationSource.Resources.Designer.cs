@@ -63,7 +63,7 @@ namespace Graphify.Syntax {
         /// <summary>
         ///   Looks up a localized string similar to if (global::System.Object.ReferenceEquals(services, null))
         ///{{
-        ///    throw new global::System.ArgumentNullException(&quot;services&quot;);
+        ///    throw new global::System.ArgumentNullException(nameof(services), &quot;A service collection is required to register the navigator.&quot;);
         ///}}
         ///
         ///_ = global::Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton&lt;{0}&gt;(
@@ -74,6 +74,15 @@ namespace Graphify.Syntax {
         internal static string GenerateBody {
             get {
                 return ResourceManager.GetString("GenerateBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   A graph subject is required.
+        /// </summary>
+        internal static string ToRegistrationSourceSubjectRequired {
+            get {
+                return ResourceManager.GetString("ToRegistrationSourceSubjectRequired", resourceCulture);
             }
         }
     }

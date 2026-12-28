@@ -1,6 +1,8 @@
 ﻿namespace Graphify
 {
+    using Light.GuardClauses;
     using MooVC.Syntax;
+    using static Graphify.Source_Resources;
 
     /// <summary>
     /// Represents a unit of source code to be added to the output.
@@ -18,8 +20,8 @@
         /// </param>
         public Source(Snippet code, string hint)
         {
-            Code = code;
-            Hint = hint;
+            Code = code.MustNotBeNull(message: ConstructorCodeRequired);
+            Hint = hint.MustNotBeNullOrWhiteSpace(message: ConstructorHintRequired);
         }
 
         /// <summary>

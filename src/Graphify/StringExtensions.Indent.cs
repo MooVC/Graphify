@@ -2,6 +2,8 @@
 {
     using System.IO;
     using System.Text;
+    using Light.GuardClauses;
+    using static Graphify.StringExtensions_Indent_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="string"/>.
@@ -33,7 +35,12 @@
         /// </returns>
         public static string Indent(this string input, int skip = 1, int times = 1, bool trim = true, string whitespace = Default)
         {
-            if (times <= 0)
+            _ = input.MustNotBeNull(message: IndentInputRequired);
+            _ = skip.MustNotBeNegative(message: IndentSkipNonNegative);
+            _ = times.MustNotBeNegative(message: IndentTimesNonNegative);
+            _ = whitespace.MustNotBeNull(message: IndentWhitespaceRequired);
+
+            if (times == 0)
             {
                 return input;
             }

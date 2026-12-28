@@ -1,8 +1,10 @@
 namespace Graphify.Syntax
 {
     using Graphify.Model;
+    using Light.GuardClauses;
     using MooVC.Syntax.CSharp;
     using static Graphify.Names;
+    using static Graphify.Syntax.SubjectExtensions_ToNavigatorClass_Resources;
 
     internal static partial class SubjectExtensions
     {
@@ -13,6 +15,8 @@ namespace Graphify.Syntax
         /// <returns>The navigator class declaration.</returns>
         public static Class ToNavigatorClass(this Subject subject)
         {
+            _ = subject.MustNotBeNull(message: ToNavigatorClassSubjectRequired);
+
             return Class.Undefined.Named(GetNavigatorName(subject.Name))
                 .WithScope(subject.Accessibility.ToScope())
                 .WithExtensibility(Modifiers.Sealed);

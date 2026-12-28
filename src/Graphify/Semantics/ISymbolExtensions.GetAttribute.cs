@@ -1,7 +1,9 @@
 ﻿namespace Graphify.Semantics
 {
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+    using static Graphify.Semantics.ISymbolExtensions_GetAttribute_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ISymbol"/>.
@@ -18,6 +20,9 @@
         /// </returns>
         public static AttributeData GetAttribute(this ISymbol symbol, string name)
         {
+            _ = symbol.MustNotBeNull(message: GetAttributeSymbolRequired);
+            _ = name.MustNotBeNullOrWhiteSpace(message: GetAttributeNameRequired);
+
             return symbol
                 .GetAttributes()
                 .Select(attribute => new

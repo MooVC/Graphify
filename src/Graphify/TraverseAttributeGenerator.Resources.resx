@@ -125,4 +125,7 @@
     Property,
 }</value>
   </data>
+  <data name="InitializeContextRequired" xml:space="preserve">
+    <value>A valid generator initialization context is required.</value>
+  </data>
 </root>

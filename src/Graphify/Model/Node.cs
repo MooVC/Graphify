@@ -1,6 +1,8 @@
 namespace Graphify.Model
 {
     using System.Collections.Immutable;
+    using Light.GuardClauses;
+    using static Graphify.Model.Node_Resources;
 
     /// <summary>
     /// A property or collection element at a specific path through the subject's graph.
@@ -34,6 +36,9 @@ namespace Graphify.Model
 
         public static ImmutableArray<Node> Create(ImmutableArray<Property> properties, byte depth)
         {
+            _ = properties.MustNotBeDefault(message: CreatePropertiesInitialized);
+            _ = properties.MustNotContainNull(message: CreatePropertiesWithoutNulls);
+
             var nodes = ImmutableArray.CreateBuilder<Node>();
             AddProperties(nodes, properties, ImmutableArray<Predecessor>.Empty, string.Empty, string.Empty, depth);
             return nodes.ToImmutable();

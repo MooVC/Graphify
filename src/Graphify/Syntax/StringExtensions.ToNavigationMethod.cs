@@ -1,6 +1,8 @@
 namespace Graphify.Syntax
 {
+    using Light.GuardClauses;
     using MooVC.Syntax.CSharp;
+    using static Graphify.Syntax.StringExtensions_ToNavigationMethod_Resources;
 
     internal static partial class StringExtensions
     {
@@ -15,6 +17,8 @@ namespace Graphify.Syntax
         /// <returns>The method declaration with its result type parameter and return type.</returns>
         public static Method ToNavigationMethod(this string name, bool asynchronous)
         {
+            _ = name.MustNotBeNullOrWhiteSpace(message: ToNavigationMethodNameRequired);
+
             return Method.Undefined
                 .Named(((Declaration)name).WithArguments(Generic.Undefined.Named(ResultName)))
                 .Returns(Result.Void.OfType(_resultType.ToSequence(asynchronous)));
